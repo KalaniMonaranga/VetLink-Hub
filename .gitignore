@@ -28,6 +28,7 @@ Thumbs.db
 # Testing
 coverage/
 test-results/
+server/tests/setup/.test-mongo-uri
 
 # Misc
 *.pem
