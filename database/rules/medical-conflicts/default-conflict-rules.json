@@ -1,0 +1,80 @@
+[
+  {
+    "conflictType": "drug_drug",
+    "medicationCodes": ["DEMO-A", "DEMO-B"],
+    "allergyTerms": [],
+    "conditionTerms": [],
+    "applicableSpecies": [],
+    "severity": "warning",
+    "title": "Fictional DemoMedicine A and DemoMedicine B combination warning",
+    "description": "Demonstration rule: fictional combined use of DemoMedicine A and DemoMedicine B may warrant closer monitoring.",
+    "veterinarianGuidance": "Review the pet's current medication list before proceeding.",
+    "requiresAcknowledgement": false,
+    "disclaimer": "This is a fictional demonstration conflict rule for prototype purposes only. It is a warning for veterinarian review, not a diagnosis, and does not replace professional clinical judgement."
+  },
+  {
+    "conflictType": "drug_allergy",
+    "medicationCodes": ["DEMO-A"],
+    "allergyTerms": ["demofenac", "demomedicine a"],
+    "conditionTerms": [],
+    "applicableSpecies": [],
+    "severity": "warning",
+    "title": "Fictional DemoMedicine A allergy warning",
+    "description": "Demonstration rule: this pet has a recorded allergy that may relate to DemoMedicine A.",
+    "veterinarianGuidance": "Confirm the allergy history with the owner before proceeding.",
+    "requiresAcknowledgement": false,
+    "disclaimer": "This is a fictional demonstration conflict rule for prototype purposes only. It is a warning for veterinarian review, not a diagnosis, and does not replace professional clinical judgement."
+  },
+  {
+    "conflictType": "drug_condition",
+    "medicationCodes": ["DEMO-A"],
+    "allergyTerms": [],
+    "conditionTerms": ["fictional kidney disease"],
+    "applicableSpecies": [],
+    "severity": "warning",
+    "title": "Fictional DemoMedicine A condition warning",
+    "description": "Demonstration rule: DemoMedicine A may warrant caution given a recorded fictional kidney condition.",
+    "veterinarianGuidance": "Review renal-related history before proceeding.",
+    "requiresAcknowledgement": false,
+    "disclaimer": "This is a fictional demonstration conflict rule for prototype purposes only. It is a warning for veterinarian review, not a diagnosis, and does not replace professional clinical judgement."
+  },
+  {
+    "conflictType": "duplicate_therapy",
+    "medicationCodes": ["DEMO-B"],
+    "allergyTerms": [],
+    "conditionTerms": [],
+    "applicableSpecies": [],
+    "severity": "warning",
+    "title": "Fictional duplicate therapy warning",
+    "description": "Demonstration rule: duplicate demonstration antibiotic-class therapy detected.",
+    "veterinarianGuidance": "Confirm whether duplicate therapy is intentional.",
+    "requiresAcknowledgement": false,
+    "disclaimer": "This is a fictional demonstration conflict rule for prototype purposes only. It is a warning for veterinarian review, not a diagnosis, and does not replace professional clinical judgement."
+  },
+  {
+    "conflictType": "species_restriction",
+    "medicationCodes": ["DEMO-A"],
+    "allergyTerms": [],
+    "conditionTerms": [],
+    "applicableSpecies": ["cat"],
+    "severity": "warning",
+    "title": "Fictional DemoMedicine A species-restriction warning",
+    "description": "Demonstration rule: DemoMedicine A carries a fictional species restriction for cats.",
+    "veterinarianGuidance": "Reconsider fictional demonstration alternatives appropriate for this species.",
+    "requiresAcknowledgement": false,
+    "disclaimer": "This is a fictional demonstration conflict rule for prototype purposes only. It is a warning for veterinarian review, not a diagnosis, and does not replace professional clinical judgement."
+  },
+  {
+    "conflictType": "drug_allergy",
+    "medicationCodes": ["DEMO-C"],
+    "allergyTerms": ["demoprazole", "demomedicine c"],
+    "conditionTerms": [],
+    "applicableSpecies": [],
+    "severity": "critical",
+    "title": "Fictional critical DemoMedicine C allergy warning",
+    "description": "Demonstration rule: this pet has a recorded severe fictional allergy directly matching DemoMedicine C.",
+    "veterinarianGuidance": "This fictional critical warning requires explicit veterinarian acknowledgement and an override reason before signing.",
+    "requiresAcknowledgement": true,
+    "disclaimer": "This is a fictional demonstration conflict rule for prototype purposes only. It is a warning for veterinarian review, not a diagnosis, and does not replace professional clinical judgement."
+  }
+]

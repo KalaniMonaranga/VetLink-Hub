@@ -1,0 +1,90 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'server/**'
+      - 'docs/openapi.yaml'
+      - 'scripts/validateOpenApi.js'
+      - '.github/workflows/backend-ci.yml'
+  pull_request:
+    paths:
+      - 'server/**'
+      - 'docs/openapi.yaml'
+      - 'scripts/validateOpenApi.js'
+      - '.github/workflows/backend-ci.yml'
+
+jobs:
+  backend:
+    name: Lint, test, and validate backend
+    runs-on: ubuntu-latest
+
+    # Test-only secrets. These are not production credentials — the backend
+    # test suite always runs against an in-memory MongoDB replica set
+    # (mongodb-memory-server), never a real database, so MONGODB_URI is
+    # never read from here.
+    env:
+      NODE_ENV: test
+      MONGODB_URI: mongodb://127.0.0.1:65535/vetlink_hub_ci_placeholder
+      JWT_ACCESS_SECRET: ci-test-access-secret-not-for-production-use-only
+      JWT_REFRESH_SECRET: ci-test-refresh-secret-not-for-production-use-only
+      JWT_ACCESS_EXPIRES_IN: 15m
+      JWT_REFRESH_EXPIRES_IN: 7d
+      CLIENT_URL: http://localhost:5173
+      ADMIN_EMAIL: ci-admin@vetlinkhub.test
+      ADMIN_PASSWORD: CiAdminSecurePass123
+      PORT: 5001
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: server/package-lock.json
+
+      - name: Install backend dependencies
+        working-directory: server
+        run: npm ci
+
+      - name: Lint
+        working-directory: server
+        run: npm run lint
+
+      - name: Run tests with coverage
+        working-directory: server
+        run: npm run test:coverage
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage
+          path: server/coverage
+          retention-days: 14
+
+      - name: npm audit (high severity and above)
+        working-directory: server
+        run: npm audit --audit-level=high
+
+      - name: Confirm the server module loads and boots its dependency graph
+        working-directory: server
+        run: node -e "import('./src/app.js').then(() => { console.log('app module loaded successfully'); process.exit(0); }).catch((e) => { console.error(e); process.exit(1); })"
+
+      - name: Install root dependencies (for OpenAPI validation)
+        run: npm ci
+
+      - name: Validate OpenAPI spec
+        run: npm run validate-openapi
+
+      - name: Confirm no .env file is committed
+        run: |
+          if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -vE '\.env\.(example|test\.example)$'; then
+            echo "A .env file is tracked by git. Remove it and add it to .gitignore."
+            exit 1
+          fi
+          echo "No committed .env file found."

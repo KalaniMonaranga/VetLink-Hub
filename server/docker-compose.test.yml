@@ -1,0 +1,47 @@
+# Spins up the backend against a real, containerized MongoDB replica set
+# for local smoke-testing of the built image. This is separate from the
+# automated Vitest suite, which uses its own in-process
+# mongodb-memory-server replica set and does not need Docker at all.
+#
+# Usage:
+#   docker compose -f docker-compose.test.yml up --build
+#   curl http://localhost:5000/api/v1/health
+#   curl http://localhost:5000/api/v1/readiness
+#   docker compose -f docker-compose.test.yml down -v
+
+services:
+  mongo:
+    image: mongo:7
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "27018:27017"
+    healthcheck:
+      test: >
+        mongosh --quiet --eval
+        "try { rs.status().ok } catch (e) { rs.initiate().ok }"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - vetlink_test_mongo_data:/data/db
+
+  backend:
+    build:
+      context: .
+    depends_on:
+      mongo:
+        condition: service_healthy
+    ports:
+      - "5000:5000"
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      MONGODB_URI: mongodb://mongo:27017/vetlink_hub_docker_test?replicaSet=rs0
+      JWT_ACCESS_SECRET: docker-test-access-secret-not-for-real-use-32chars
+      JWT_REFRESH_SECRET: docker-test-refresh-secret-not-for-real-use-32chars
+      JWT_ACCESS_EXPIRES_IN: 15m
+      JWT_REFRESH_EXPIRES_IN: 7d
+      CLIENT_URL: https://example-staging.invalid
+
+volumes:
+  vetlink_test_mongo_data:

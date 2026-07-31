@@ -1,0 +1,50 @@
+[
+  {
+    "vaccineName": "Canine Distemper-Parvovirus Combination",
+    "vaccineCode": "DHPP",
+    "species": "dog",
+    "minimumAgeWeeks": 6,
+    "maximumAgeWeeks": 16,
+    "initialDoseCount": 3,
+    "intervalDays": 21,
+    "boosterIntervalDays": 365,
+    "required": true,
+    "description": "Fictional demonstration rule for a core canine combination vaccine.",
+    "disclaimer": "This is a demonstration rule for prototype purposes only and does not replace professional veterinary advice."
+  },
+  {
+    "vaccineName": "Rabies Vaccine",
+    "vaccineCode": "RABIES",
+    "species": "dog",
+    "minimumAgeWeeks": 12,
+    "initialDoseCount": 1,
+    "boosterIntervalDays": 365,
+    "required": true,
+    "description": "Fictional demonstration rule for rabies vaccination scheduling.",
+    "disclaimer": "This is a demonstration rule for prototype purposes only and does not replace professional veterinary advice."
+  },
+  {
+    "vaccineName": "Feline Viral Rhinotracheitis-Calicivirus-Panleukopenia",
+    "vaccineCode": "FVRCP",
+    "species": "cat",
+    "minimumAgeWeeks": 6,
+    "maximumAgeWeeks": 16,
+    "initialDoseCount": 3,
+    "intervalDays": 21,
+    "boosterIntervalDays": 365,
+    "required": true,
+    "description": "Fictional demonstration rule for a core feline combination vaccine.",
+    "disclaimer": "This is a demonstration rule for prototype purposes only and does not replace professional veterinary advice."
+  },
+  {
+    "vaccineName": "Rabies Vaccine",
+    "vaccineCode": "RABIES",
+    "species": "cat",
+    "minimumAgeWeeks": 12,
+    "initialDoseCount": 1,
+    "boosterIntervalDays": 365,
+    "required": true,
+    "description": "Fictional demonstration rule for rabies vaccination scheduling in cats.",
+    "disclaimer": "This is a demonstration rule for prototype purposes only and does not replace professional veterinary advice."
+  }
+]

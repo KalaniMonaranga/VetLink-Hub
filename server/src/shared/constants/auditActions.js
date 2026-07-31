@@ -1,0 +1,41 @@
+export const AUDIT_ACTION_VALUES = [
+  'create',
+  'update',
+  'approve',
+  'reject',
+  'suspend',
+  'reactivate',
+  'publish',
+  'pause',
+  'deactivate',
+  'verify',
+  'sign',
+  'amend',
+  'cancel',
+  'complete',
+  'mark_no_show',
+  'accept',
+  'start',
+  'hide',
+  'unhide',
+  'flag',
+  'assign',
+  'reschedule',
+  'export_report',
+  'generate_report',
+  'login_success',
+  'login_failure',
+  'logout',
+  'password_change',
+  'account_status_change',
+  'upload',
+  'delete',
+  'access',
+];
+
+export const AUDIT_RESULT = Object.freeze({
+  SUCCESS: 'success',
+  FAILURE: 'failure',
+});
+
+export const AUDIT_RESULT_VALUES = Object.values(AUDIT_RESULT);

@@ -1,0 +1,292 @@
+@media (max-width: 900px) {
+  .app-sidebar {
+    display: none;
+  }
+
+  .app-mobile-nav {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+  }
+
+  .app-mobile-nav__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+  }
+
+  .app-mobile-nav__list li {
+    flex: 1;
+  }
+
+  .app-mobile-nav__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px 4px;
+    min-height: 56px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 12px;
+  }
+
+  .app-mobile-nav__link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  .app-mobile-nav__link--active {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .app-shell__main {
+    padding: 16px;
+    padding-bottom: calc(56px + 16px);
+  }
+
+  .app-topbar {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+  }
+
+  .app-topbar__user-info {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-topbar__title {
+    font-size: 16px;
+  }
+
+  .app-shell__main {
+    padding: 12px;
+    padding-bottom: calc(56px + 12px);
+  }
+
+  .profile-info-grid,
+  .profile-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-form__actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .pet-grid,
+  .pet-list-skeleton {
+    grid-template-columns: 1fr;
+  }
+
+  .pet-card__details {
+    grid-template-columns: 1fr;
+  }
+
+  .pet-card__actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .confirm-dialog__actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .pet-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pet-form__actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .pet-form__array-field {
+    flex-direction: column;
+  }
+
+  .pet-form__array-field .btn {
+    width: 100%;
+  }
+
+  .pet-passport-header__actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .pet-identity-grid,
+  .pet-passport-header__meta {
+    grid-template-columns: 1fr;
+  }
+
+  .add-weight-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .add-weight-form__actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .weight-history-item__meta {
+    grid-template-columns: 1fr;
+  }
+
+  .weight-history-item__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .vaccination-card__meta,
+  .roadmap-item__meta {
+    grid-template-columns: 1fr;
+  }
+
+  .vaccination-card__header,
+  .roadmap-item__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .appointment-card__meta,
+  .appointment-details-grid,
+  .appointment-review,
+  .clinic-card__meta {
+    grid-template-columns: 1fr;
+  }
+
+  .appointment-card__header,
+  .appointment-details-page__title,
+  .clinic-card__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .appointment-card__actions .btn,
+  .appointment-actions .btn,
+  .appointment-booking-form__actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .pet-select-list,
+  .service-select-list {
+    grid-template-columns: 1fr;
+  }
+
+  .owner-appointments-page__header .btn {
+    width: 100%;
+  }
+
+  .emergency-clinic-card__meta {
+    grid-template-columns: 1fr;
+  }
+
+  .emergency-request-card__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .emergency-symptom-list {
+    grid-template-columns: 1fr;
+  }
+
+  .emergency-hero__action {
+    width: 100%;
+  }
+
+  .veterinarian-dashboard__header,
+  .owner-dashboard__header,
+  .provider-dashboard__header,
+  .admin-dashboard__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .veterinarian-dashboard__grid,
+  .owner-dashboard__grid,
+  .provider-dashboard__grid,
+  .admin-dashboard__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .verification-panel__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .clinic-association-summary__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .clinic-association-summary__meta {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-summary__grid,
+  .medical-record-card__meta,
+  .medical-record-details-grid,
+  .medical-record-form__grid,
+  .medical-record-form__diagnosis-row {
+    grid-template-columns: 1fr;
+  }
+
+  .medical-record-card__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .medical-record-form__array-field {
+    flex-direction: column;
+  }
+
+  .medical-record-form__array-field .btn {
+    width: 100%;
+  }
+
+  .medical-record-form__actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .prescription-summary__grid,
+  .prescription-card__meta,
+  .prescription-details-grid,
+  .prescription-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .prescription-card__header,
+  .conflict-alert-card__header,
+  .medication-item__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .conflict-alert-card__meta {
+    grid-template-columns: 1fr;
+  }
+
+  .prescription-form__actions .btn,
+  .patient-medical-ledger__actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .veterinarian-vaccination-card__meta,
+  .vaccination-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .veterinarian-vaccination-card__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .veterinarian-vaccination-card__actions .btn,
+  .vaccination-form__actions .btn {
+    flex: 1 1 100%;
+  }
+}

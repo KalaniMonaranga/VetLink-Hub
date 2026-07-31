@@ -1,0 +1,31 @@
+import {
+  LayoutDashboard,
+  ShieldCheck,
+  Users,
+  Building2,
+  CalendarDays,
+  Siren,
+  Store,
+  Heart,
+  Star,
+  BarChart3,
+  ScrollText,
+  FileBarChart,
+  Stethoscope,
+} from 'lucide-react';
+
+export const ADMIN_NAVIGATION = [
+  { label: 'Dashboard', path: '/admin', end: true, icon: LayoutDashboard, mobilePrimary: true },
+  { label: 'Verifications', path: '/admin/verifications', icon: ShieldCheck, mobilePrimary: true },
+  { label: 'Users', path: '/admin/users', icon: Users, mobilePrimary: true },
+  { label: 'Clinics', path: '/admin/clinics/all', icon: Building2, mobilePrimary: true },
+  { label: 'Appointments', path: '/admin/appointments', icon: CalendarDays },
+  { label: 'Emergencies', path: '/admin/emergencies', icon: Siren },
+  { label: 'Marketplace', path: '/admin/marketplace/services', icon: Store },
+  { label: 'Adoption', path: '/admin/adoptions/listings', icon: Heart },
+  { label: 'Reviews', path: '/admin/reviews', icon: Star },
+  { label: 'Triage Rules', path: '/admin/triage-rules', icon: Stethoscope },
+  { label: 'Analytics', path: '/admin/analytics', icon: BarChart3, mobilePrimary: true },
+  { label: 'Audit Logs', path: '/admin/audit-logs', icon: ScrollText },
+  { label: 'Reports', path: '/admin/reports', icon: FileBarChart },
+];

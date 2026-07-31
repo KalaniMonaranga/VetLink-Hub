@@ -1,0 +1,130 @@
+.owner-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 100%;
+}
+
+.owner-section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.owner-section__header h2 {
+  margin: 0;
+}
+
+.owner-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 100%;
+}
+
+.owner-profile__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  text-align: left;
+}
+
+.owner-profile__header h2 {
+  margin: 0 0 4px;
+  text-align: left;
+}
+
+.owner-profile__header p {
+  color: var(--text);
+  margin: 0;
+}
+
+.owner-profile__section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.owner-profile__section h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-h);
+}
+
+.owner-profile__section-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.profile-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.profile-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-bg);
+  min-width: 0;
+}
+
+.profile-info-item__label {
+  font-size: 12px;
+  color: var(--text);
+}
+
+.profile-info-item__value {
+  font-weight: 600;
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.profile-form__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.profile-form__checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.profile-form__checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.profile-form__checkbox input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.profile-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}

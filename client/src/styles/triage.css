@@ -1,0 +1,264 @@
+.triage-page,
+.triage-result-page,
+.triage-history-page,
+.admin-triage-rules-page,
+.admin-triage-rule-details-page,
+.admin-triage-rule-versions-page,
+.admin-triage-rule-form-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 720px;
+  text-align: left;
+}
+
+.triage-disclaimer {
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--code-bg);
+  color: var(--text);
+  font-size: 13px;
+  text-align: left;
+}
+
+.triage-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.triage-progress__bar-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--code-bg);
+  overflow: hidden;
+}
+
+.triage-progress__bar-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+
+.triage-progress__label {
+  font-size: 13px;
+  color: var(--text);
+  margin: 0;
+}
+
+.triage-risk-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-weight: 600;
+  width: fit-content;
+}
+
+.triage-risk-banner__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.triage-risk-banner--low {
+  color: #1a7f37;
+  background: rgba(26, 127, 55, 0.1);
+  border-color: rgba(26, 127, 55, 0.35);
+}
+
+.triage-risk-banner--moderate {
+  color: #9a6700;
+  background: rgba(154, 103, 0, 0.1);
+  border-color: rgba(154, 103, 0, 0.35);
+}
+
+.triage-risk-banner--high {
+  color: #bc4c00;
+  background: rgba(188, 76, 0, 0.12);
+  border-color: rgba(188, 76, 0, 0.35);
+}
+
+.triage-risk-banner--critical {
+  color: #cf222e;
+  background: rgba(207, 34, 46, 0.12);
+  border-color: rgba(207, 34, 46, 0.35);
+}
+
+.triage-reasons,
+.first-aid-guidance {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.triage-reasons h3,
+.first-aid-guidance h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-h);
+}
+
+.triage-reasons ul,
+.first-aid-guidance ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.first-aid-guidance__recommended-action {
+  margin: 4px 0 0;
+}
+
+.triage-questionnaire {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.triage-questionnaire__fieldset {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.triage-questionnaire__option-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.triage-questionnaire__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.triage-questionnaire__nav {
+  justify-content: flex-end;
+}
+
+.triage-history-list,
+.admin-triage-rules-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.triage-history-item__link,
+.admin-triage-rules-list__link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  text-decoration: none;
+  color: inherit;
+}
+
+.triage-history-item__link:hover,
+.admin-triage-rules-list__link:hover {
+  background: var(--accent-bg);
+}
+
+.triage-history-item__link:focus-visible,
+.admin-triage-rules-list__link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.triage-history-item__header,
+.admin-triage-rules-list__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.triage-history-item__pet,
+.admin-triage-rules-list__title {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.triage-history-item__date,
+.triage-history-item__id,
+.admin-triage-rules-list__meta {
+  font-size: 12px;
+  color: var(--text);
+}
+
+.admin-triage-rules-page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.admin-triage-rules-page__filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.triage-admin-warning {
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(154, 103, 0, 0.35);
+  background: rgba(154, 103, 0, 0.1);
+  color: #9a6700;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.triage-admin-disclaimer {
+  font-size: 12px;
+  color: var(--text);
+}
+
+.admin-triage-rule-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pet-passport-page__actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.emergency-hero__actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 480px) {
+  .emergency-hero__actions {
+    flex-direction: column;
+  }
+
+  .emergency-hero__actions .btn {
+    width: 100%;
+  }
+}

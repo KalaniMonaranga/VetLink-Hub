@@ -1,0 +1,226 @@
+.veterinarian-dashboard,
+.veterinarian-profile-page,
+.owner-dashboard,
+.provider-dashboard,
+.admin-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 900px;
+}
+
+.veterinarian-dashboard__header,
+.owner-dashboard__header,
+.provider-dashboard__header,
+.admin-dashboard__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  text-align: left;
+}
+
+.veterinarian-dashboard__header h2,
+.owner-dashboard__header h2,
+.provider-dashboard__header h2,
+.admin-dashboard__header h2 {
+  margin: 0 0 4px;
+  text-align: left;
+}
+
+.veterinarian-dashboard__header p,
+.owner-dashboard__header p,
+.provider-dashboard__header p,
+.admin-dashboard__header p {
+  margin: 0;
+  color: var(--text);
+}
+
+.veterinarian-dashboard__grid,
+.owner-dashboard__grid,
+.provider-dashboard__grid,
+.admin-dashboard__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.dashboard-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  min-width: 0;
+  text-align: left;
+}
+
+.dashboard-stat-card__label {
+  font-size: 12px;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dashboard-stat-card__value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.dashboard-stat-card__description {
+  font-size: 12px;
+  color: var(--text);
+}
+
+.dashboard-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.dashboard-section h3 {
+  margin: 0;
+  color: var(--text-h);
+}
+
+.verification-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  text-align: left;
+}
+
+.verification-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.verification-panel__header h3 {
+  margin: 0;
+  color: var(--text-h);
+}
+
+.verification-panel p {
+  margin: 0;
+  color: var(--text);
+}
+
+.verification-panel--approved {
+  border-color: rgba(26, 127, 55, 0.35);
+}
+
+.verification-panel--rejected,
+.verification-panel--suspended {
+  border-color: rgba(207, 34, 46, 0.35);
+}
+
+.verification-panel__reason {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--code-bg);
+  color: var(--text-h);
+}
+
+.veterinarian-profile-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  text-align: left;
+}
+
+.veterinarian-profile-summary h3,
+.veterinarian-profile-summary h4 {
+  margin: 0;
+  color: var(--text-h);
+}
+
+.veterinarian-profile-summary h4 {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.clinic-association-summary {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.clinic-association-summary__item article {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  text-align: left;
+}
+
+.clinic-association-summary__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.clinic-association-summary__name {
+  font-weight: 700;
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.clinic-association-summary__id {
+  font-size: 12px;
+  font-family: monospace;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.clinic-association-summary__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px 16px;
+  margin: 0;
+}
+
+.clinic-association-summary__meta div {
+  min-width: 0;
+}
+
+.clinic-association-summary__meta dt {
+  font-size: 11px;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.clinic-association-summary__meta dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-h);
+}

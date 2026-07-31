@@ -1,0 +1,418 @@
+.pet-prescriptions-page,
+.create-prescription-page,
+.prescription-details-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 900px;
+  text-align: left;
+}
+
+.patient-medical-ledger__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.prescription-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.prescription-summary h3 {
+  margin: 0;
+  color: var(--text-h);
+  text-align: left;
+}
+
+.prescription-summary__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px 16px;
+  margin: 0;
+}
+
+.prescription-summary__grid div {
+  min-width: 0;
+}
+
+.prescription-summary__grid dt {
+  font-size: 11px;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.prescription-summary__grid dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.prescription-summary__list-field h4 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: var(--text-h);
+}
+
+.prescription-summary__list-field ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--text-h);
+}
+
+.prescription-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.prescription-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  min-width: 0;
+}
+
+.prescription-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.prescription-card__header h4 {
+  margin: 0;
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.prescription-card__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px 16px;
+  margin: 0;
+}
+
+.prescription-card__meta div {
+  min-width: 0;
+}
+
+.prescription-card__meta dt {
+  font-size: 11px;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.prescription-card__meta dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.prescription-card__medications {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--text-h);
+}
+
+.prescription-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.prescription-form__section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.prescription-form__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.prescription-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+  min-height: 44px;
+}
+
+.prescription-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.medication-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.medication-item {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.medication-item__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.medication-item__header h4 {
+  margin: 0;
+  color: var(--text-h);
+}
+
+.medication-item h4 {
+  margin: 0;
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.prescription-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px 16px;
+  margin: 0;
+}
+
+.prescription-details-grid div {
+  min-width: 0;
+}
+
+.prescription-details-grid dt {
+  font-size: 11px;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.prescription-details-grid dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.prescription-details-page section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.prescription-details-page section h3 {
+  margin: 0;
+  color: var(--text-h);
+}
+
+.prescription-details-page section ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--text-h);
+}
+
+.conflict-alert-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  text-align: left;
+}
+
+.conflict-alert-panel--critical {
+  border-color: rgba(207, 34, 46, 0.5);
+}
+
+.conflict-alert-panel__header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.conflict-alert-panel__header h3 {
+  margin: 0;
+  color: var(--text-h);
+}
+
+.conflict-alert-panel__summary {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.conflict-warning-notice {
+  font-size: 12px;
+  color: var(--text);
+  padding: 10px 14px;
+  background: var(--code-bg);
+  border-radius: 8px;
+  margin: 0;
+}
+
+.conflict-alert-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.conflict-alert-list__empty {
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.conflict-alert-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.conflict-alert-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.conflict-alert-card__header h4 {
+  margin: 0;
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.conflict-alert-card__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px 16px;
+  margin: 0;
+}
+
+.conflict-alert-card__meta div {
+  min-width: 0;
+}
+
+.conflict-alert-card__meta dt {
+  font-size: 11px;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.conflict-alert-card__meta dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.conflict-alert-card__description {
+  margin: 0;
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.conflict-alert-card__status {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.conflict-severity {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.conflict-severity__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.conflict-severity--neutral {
+  background: var(--code-bg);
+  color: var(--text-h);
+}
+
+.conflict-severity--neutral .conflict-severity__dot {
+  background: var(--text);
+}
+
+.conflict-severity--warning {
+  background: rgba(191, 135, 0, 0.12);
+  color: #9a6700;
+}
+
+.conflict-severity--warning .conflict-severity__dot {
+  background: #bf8700;
+}
+
+.conflict-severity--danger {
+  background: rgba(207, 34, 46, 0.1);
+  color: #cf222e;
+}
+
+.conflict-severity--danger .conflict-severity__dot {
+  background: #cf222e;
+}

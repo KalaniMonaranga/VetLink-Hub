@@ -1,0 +1,144 @@
+.veterinarian-vaccinations-page,
+.create-vaccination-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 900px;
+  text-align: left;
+}
+
+.veterinarian-vaccination-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.veterinarian-vaccination-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  min-width: 0;
+  text-align: left;
+}
+
+.veterinarian-vaccination-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.veterinarian-vaccination-card__header h4 {
+  margin: 0;
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.veterinarian-vaccination-card__badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.veterinarian-vaccination-card__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px 16px;
+  margin: 0;
+}
+
+.veterinarian-vaccination-card__meta div {
+  min-width: 0;
+}
+
+.veterinarian-vaccination-card__meta dt {
+  font-size: 11px;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.veterinarian-vaccination-card__meta dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.veterinarian-vaccination-card__notes {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.veterinarian-vaccination-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.vaccination-source-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.vaccination-source-badge--success {
+  background: rgba(26, 127, 55, 0.12);
+  color: #1a7f37;
+}
+
+.vaccination-source-badge--warning {
+  background: rgba(191, 135, 0, 0.12);
+  color: #9a6700;
+}
+
+.vaccination-source-badge--neutral {
+  background: var(--code-bg);
+  color: var(--text-h);
+  border: 1px solid var(--border);
+}
+
+.vaccination-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.vaccination-form__section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vaccination-form__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.vaccination-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}

@@ -1,0 +1,139 @@
+[
+  {
+    "name": "Demo Colombo Animal Clinic",
+    "registrationNumber": "DEMO-REG-COL-001",
+    "phone": "0110000001",
+    "email": "colombo-demo@example.com",
+    "description": "Fictional demonstration clinic in Colombo used for prototype testing only.",
+    "address": {
+      "addressLine1": "12 Galle Road",
+      "city": "Colombo",
+      "district": "Colombo",
+      "country": "Sri Lanka"
+    },
+    "location": { "type": "Point", "coordinates": [79.8612, 6.9271] },
+    "supportedSpecies": ["dog", "cat", "rabbit"],
+    "services": ["general_consultation", "emergency_care", "vaccination", "pharmacy"],
+    "is24Hours": true,
+    "emergencyAvailable": true,
+    "operationalStatus": "open",
+    "capacityStatus": "available",
+    "averageResponseMinutes": 15,
+    "disclaimer": "This is fictional demonstration clinic data for prototype purposes only."
+  },
+  {
+    "name": "Demo Gampaha Veterinary Centre",
+    "registrationNumber": "DEMO-REG-GAM-002",
+    "phone": "0330000002",
+    "email": "gampaha-demo@example.com",
+    "description": "Fictional demonstration clinic in Gampaha used for prototype testing only.",
+    "address": {
+      "addressLine1": "45 Colombo Road",
+      "city": "Gampaha",
+      "district": "Gampaha",
+      "country": "Sri Lanka"
+    },
+    "location": { "type": "Point", "coordinates": [80.0088, 7.0917] },
+    "supportedSpecies": ["dog", "cat"],
+    "services": ["general_consultation", "vaccination", "surgery", "diagnostics"],
+    "is24Hours": false,
+    "emergencyAvailable": false,
+    "operationalStatus": "open",
+    "capacityStatus": "available",
+    "averageResponseMinutes": 30,
+    "openingHours": [
+      { "dayOfWeek": "monday", "isClosed": false, "openTime": "08:00", "closeTime": "18:00" },
+      { "dayOfWeek": "tuesday", "isClosed": false, "openTime": "08:00", "closeTime": "18:00" },
+      { "dayOfWeek": "wednesday", "isClosed": false, "openTime": "08:00", "closeTime": "18:00" },
+      { "dayOfWeek": "thursday", "isClosed": false, "openTime": "08:00", "closeTime": "18:00" },
+      { "dayOfWeek": "friday", "isClosed": false, "openTime": "08:00", "closeTime": "18:00" },
+      { "dayOfWeek": "saturday", "isClosed": false, "openTime": "08:00", "closeTime": "13:00" },
+      { "dayOfWeek": "sunday", "isClosed": true }
+    ],
+    "disclaimer": "This is fictional demonstration clinic data for prototype purposes only."
+  },
+  {
+    "name": "Demo Kandy Pet Hospital",
+    "registrationNumber": "DEMO-REG-KAN-003",
+    "phone": "0810000003",
+    "email": "kandy-demo@example.com",
+    "description": "Fictional demonstration clinic in Kandy used for prototype testing only.",
+    "address": {
+      "addressLine1": "8 Peradeniya Road",
+      "city": "Kandy",
+      "district": "Kandy",
+      "country": "Sri Lanka"
+    },
+    "location": { "type": "Point", "coordinates": [80.6337, 7.2906] },
+    "supportedSpecies": ["dog", "cat", "bird", "rabbit", "other"],
+    "services": ["general_consultation", "emergency_care", "surgery", "hospitalization", "laboratory"],
+    "is24Hours": true,
+    "emergencyAvailable": true,
+    "operationalStatus": "open",
+    "capacityStatus": "limited",
+    "averageResponseMinutes": 20,
+    "disclaimer": "This is fictional demonstration clinic data for prototype purposes only."
+  },
+  {
+    "name": "Demo Negombo Animal Care",
+    "registrationNumber": "DEMO-REG-NEG-004",
+    "phone": "0310000004",
+    "email": "negombo-demo@example.com",
+    "description": "Fictional demonstration clinic in Negombo used for prototype testing only.",
+    "address": {
+      "addressLine1": "22 Beach Road",
+      "city": "Negombo",
+      "district": "Gampaha",
+      "country": "Sri Lanka"
+    },
+    "location": { "type": "Point", "coordinates": [79.8358, 7.2081] },
+    "supportedSpecies": ["dog", "cat"],
+    "services": ["general_consultation", "vaccination", "grooming", "boarding"],
+    "is24Hours": false,
+    "emergencyAvailable": false,
+    "operationalStatus": "open",
+    "capacityStatus": "available",
+    "averageResponseMinutes": 25,
+    "openingHours": [
+      { "dayOfWeek": "monday", "isClosed": false, "openTime": "09:00", "closeTime": "17:00" },
+      { "dayOfWeek": "tuesday", "isClosed": false, "openTime": "09:00", "closeTime": "17:00" },
+      { "dayOfWeek": "wednesday", "isClosed": false, "openTime": "09:00", "closeTime": "17:00" },
+      { "dayOfWeek": "thursday", "isClosed": false, "openTime": "09:00", "closeTime": "17:00" },
+      { "dayOfWeek": "friday", "isClosed": false, "openTime": "09:00", "closeTime": "17:00" },
+      { "dayOfWeek": "saturday", "isClosed": true },
+      { "dayOfWeek": "sunday", "isClosed": true }
+    ],
+    "disclaimer": "This is fictional demonstration clinic data for prototype purposes only."
+  },
+  {
+    "name": "Demo Kurunegala Vet Clinic",
+    "registrationNumber": "DEMO-REG-KUR-005",
+    "phone": "0370000005",
+    "email": "kurunegala-demo@example.com",
+    "description": "Fictional demonstration clinic in Kurunegala used for prototype testing only.",
+    "address": {
+      "addressLine1": "5 Puttalam Road",
+      "city": "Kurunegala",
+      "district": "Kurunegala",
+      "country": "Sri Lanka"
+    },
+    "location": { "type": "Point", "coordinates": [80.3647, 7.4863] },
+    "supportedSpecies": ["dog", "cat", "rabbit"],
+    "services": ["general_consultation", "emergency_care", "vaccination", "diagnostics"],
+    "is24Hours": false,
+    "emergencyAvailable": true,
+    "operationalStatus": "open",
+    "capacityStatus": "available",
+    "averageResponseMinutes": 35,
+    "openingHours": [
+      { "dayOfWeek": "monday", "isClosed": false, "openTime": "07:00", "closeTime": "22:00" },
+      { "dayOfWeek": "tuesday", "isClosed": false, "openTime": "07:00", "closeTime": "22:00" },
+      { "dayOfWeek": "wednesday", "isClosed": false, "openTime": "07:00", "closeTime": "22:00" },
+      { "dayOfWeek": "thursday", "isClosed": false, "openTime": "07:00", "closeTime": "22:00" },
+      { "dayOfWeek": "friday", "isClosed": false, "openTime": "07:00", "closeTime": "22:00" },
+      { "dayOfWeek": "saturday", "isClosed": false, "openTime": "07:00", "closeTime": "22:00" },
+      { "dayOfWeek": "sunday", "isClosed": false, "openTime": "07:00", "closeTime": "22:00" }
+    ],
+    "disclaimer": "This is fictional demonstration clinic data for prototype purposes only."
+  }
+]

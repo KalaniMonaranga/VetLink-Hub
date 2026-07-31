@@ -1,0 +1,29 @@
+[
+  {
+    "medicationName": "DemoMedicine A",
+    "genericName": "demofenac",
+    "aliases": ["Demo-A", "DemoMed A"],
+    "drugClass": "Fictional NSAID-class demonstration drug",
+    "speciesRestrictions": ["cat"],
+    "description": "Fictional demonstration medication used only for prototype conflict-detection testing.",
+    "disclaimer": "This is fictional demonstration drug catalog data for prototype purposes only and must not be used for real medical guidance."
+  },
+  {
+    "medicationName": "DemoMedicine B",
+    "genericName": "demoxicillin",
+    "aliases": ["Demo-B", "DemoMed B"],
+    "drugClass": "Fictional antibiotic-class demonstration drug",
+    "speciesRestrictions": [],
+    "description": "Fictional demonstration medication used only for prototype conflict-detection testing.",
+    "disclaimer": "This is fictional demonstration drug catalog data for prototype purposes only and must not be used for real medical guidance."
+  },
+  {
+    "medicationName": "DemoMedicine C",
+    "genericName": "demoprazole",
+    "aliases": ["Demo-C", "DemoMed C"],
+    "drugClass": "Fictional gastric-protectant-class demonstration drug",
+    "speciesRestrictions": [],
+    "description": "Fictional demonstration medication used only for prototype conflict-detection testing.",
+    "disclaimer": "This is fictional demonstration drug catalog data for prototype purposes only and must not be used for real medical guidance."
+  }
+]

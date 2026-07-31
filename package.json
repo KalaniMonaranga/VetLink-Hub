@@ -1,0 +1,28 @@
+{
+  "name": "vetlink-hub",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "dev:client": "npm run dev --workspace=client",
+    "dev:server": "npm run dev --workspace=server",
+    "build:client": "npm run build --workspace=client",
+    "start:server": "npm run start --workspace=server",
+    "create-admin": "node scripts/createAdmin.js",
+    "seed-health-rules": "node scripts/seedHealthRules.js",
+    "seed-conflict-rules": "node scripts/seedConflictRules.js",
+    "seed-triage-rules": "node scripts/seedTriageRules.js",
+    "seed-demo-clinics": "node scripts/seedDemoClinics.js",
+    "generate-appointment-reminders": "node scripts/generateAppointmentReminders.js",
+    "generate-daily-system-report": "node scripts/generateDailySystemReport.js",
+    "validate-openapi": "node scripts/validateOpenApi.js",
+    "verify-db-indexes": "node scripts/verifyDatabaseIndexes.js"
+  },
+  "devDependencies": {
+    "js-yaml": "^5.2.2"
+  }
+}

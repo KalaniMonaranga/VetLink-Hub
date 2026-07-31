@@ -1,0 +1,24 @@
+[
+  {
+    "species": "dog",
+    "breed": "Labrador",
+    "title": "Hip and joint awareness",
+    "description": "Fictional demonstration awareness note: larger breeds may benefit from periodic joint health checks.",
+    "recommendedCheck": "Joint mobility check",
+    "recommendedIntervalDays": 365,
+    "minimumAgeMonths": 12,
+    "severity": "attention",
+    "disclaimer": "This is general breed-awareness information for prototype purposes only. Please consult a veterinarian for medical advice."
+  },
+  {
+    "species": "cat",
+    "breed": "Persian",
+    "title": "Respiratory awareness",
+    "description": "Fictional demonstration awareness note: flat-faced breeds may benefit from periodic respiratory checks.",
+    "recommendedCheck": "Respiratory check",
+    "recommendedIntervalDays": 365,
+    "minimumAgeMonths": 6,
+    "severity": "information",
+    "disclaimer": "This is general breed-awareness information for prototype purposes only. Please consult a veterinarian for medical advice."
+  }
+]
