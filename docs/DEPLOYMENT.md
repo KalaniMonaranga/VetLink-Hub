@@ -3,31 +3,31 @@
 This document covers deploying the VetLink-Hub backend (`server/`) to a
 production-like environment, plus connecting a Vercel-hosted frontend.
 
-## Quick start: Vercel frontend + Render backend
+## Quick start: everything on Vercel (free Hobby plan)
 
-Vercel only hosts the static React build. The Express + Socket.IO API must
-run on a host with long-lived Node processes (Render, Railway, Fly.io).
-Without it, the login page shows "The requested resource could not be
-found" because `/api/v1/auth/login` 404s on the Vercel domain.
+The React frontend and the Express API deploy together as one Vercel
+project: `vercel.json` builds `client/` as static files and serves the API
+from the serverless function in `api/index.js`. Both share one domain, so no
+CORS setup or `VITE_API_BASE_URL` is needed.
 
-1. **MongoDB Atlas**: create a production database user, and under
-   Network Access allow `0.0.0.0/0` (Render has no fixed outbound IP on
-   the free plan). Use a database name that is not `vetlink_hub_development`.
-2. **Render**: New -> Blueprint -> pick this repo (`render.yaml`). Fill in:
-   - `MONGODB_URI`
-   - `CLIENT_URL` = your Vercel production URL, e.g. `https://vet-link-hub.vercel.app`
-   - `CORS_ADDITIONAL_ORIGINS` = `https://vet-link-*-<team>.vercel.app` (preview deploys)
-   - `CLOUDINARY_*`, and optionally `GEMINI_API_KEY`
-   Then open `https://<service>.onrender.com/api/v1/health` and expect `"status":"ok"`.
-3. **Vercel** -> Project -> Settings -> Environment Variables (Production and Preview):
-   - `VITE_API_BASE_URL` = `https://<service>.onrender.com/api/v1`
-   - `VITE_SOCKET_URL` = `https://<service>.onrender.com`
-   `VITE_*` values are baked in at build time, so **redeploy** afterwards.
-4. Create the first admin against the production DB:
+1. **Vercel project settings** -> Build and Deployment -> **Root Directory**
+   must be empty (the repository root), not `client`.
+2. **Vercel environment variables** (Production and Preview):
+   `MONGODB_URI`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET` (each 32+ chars,
+   different from each other), `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`,
+   `CLOUDINARY_API_SECRET`, optional `GEMINI_API_KEY`. Do not set
+   `VITE_API_BASE_URL` or `VITE_SOCKET_URL`.
+3. **MongoDB Atlas** -> Network Access -> allow `0.0.0.0/0` (Vercel has no
+   fixed IPs). In production the database name in `MONGODB_URI` must not be
+   `vetlink_hub_development`; use e.g. `/vetlink_hub?`.
+4. Redeploy, then check `https://<your-site>/api/v1/health`.
+5. Create an admin in that database from your machine:
    `MONGODB_URI=... ADMIN_EMAIL=... ADMIN_PASSWORD=... npm run create-admin`.
 
-Render's free plan sleeps after inactivity, so the first request can take
-about 50 seconds.
+Limitation: serverless functions cannot keep WebSocket connections, so
+Socket.IO live updates are off on Vercel (`REALTIME_ENABLED` in
+`client/src/config/env.js`). Everything else works through normal API
+calls; refresh a page to see new data.
 
 ## Prerequisites
 

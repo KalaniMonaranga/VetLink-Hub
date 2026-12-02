@@ -3,6 +3,13 @@
 // opened from another device on the developer's LAN.
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1';
 export const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || window.location.origin;
+// Socket.IO needs a long-running server. When the API runs as Vercel
+// serverless functions (no VITE_SOCKET_URL in a production build), live
+// updates are switched off instead of retrying a connection that can never
+// succeed. Set VITE_REALTIME_ENABLED=true/false to override.
+export const REALTIME_ENABLED = import.meta.env.VITE_REALTIME_ENABLED
+  ? import.meta.env.VITE_REALTIME_ENABLED === 'true'
+  : !import.meta.env.PROD || Boolean(import.meta.env.VITE_SOCKET_URL);
 export const APP_NAME = import.meta.env.VITE_APP_NAME || 'VetLink-Hub';
 
 export const MAP_TILE_URL =

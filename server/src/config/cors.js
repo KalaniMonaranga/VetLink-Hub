@@ -19,9 +19,24 @@ const toOriginPattern = (entry) =>
   // eslint-disable-next-line security/detect-non-literal-regexp
   new RegExp(`^${entry.split('*').map(escapeRegex).join('[a-z0-9-]+')}$`, 'i');
 
+// On Vercel the API is served from the same deployment as the frontend.
+// Vercel provides these deployment hostnames automatically, so the
+// production domain, branch URL, and per-deploy preview URL all work
+// without listing each one by hand.
+const vercelOrigins = process.env.VERCEL
+  ? [
+      process.env.VERCEL_URL,
+      process.env.VERCEL_BRANCH_URL,
+      process.env.VERCEL_PROJECT_PRODUCTION_URL,
+    ]
+      .filter(Boolean)
+      .map((host) => `https://${host}`)
+  : [];
+
 const configuredOrigins = [
   ...parseAllowList(env.clientUrl),
   ...parseAllowList(process.env.CORS_ADDITIONAL_ORIGINS),
+  ...vercelOrigins,
 ].map((origin) => origin.replace(/\/+$/, ''));
 
 const allowedOrigins = new Set(configuredOrigins.filter((origin) => !origin.includes('*')));

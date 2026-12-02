@@ -1,5 +1,5 @@
 import { io } from 'socket.io-client';
-import { SOCKET_URL } from '../config/env';
+import { REALTIME_ENABLED, SOCKET_URL } from '../config/env';
 
 let socket = null;
 
@@ -8,7 +8,7 @@ let socket = null;
 // the same token reuses the existing socket instead of opening a second
 // connection.
 export const connectSocket = (token) => {
-  if (!token) {
+  if (!token || !REALTIME_ENABLED) {
     return null;
   }
 
