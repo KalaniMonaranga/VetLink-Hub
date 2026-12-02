@@ -1,7 +1,33 @@
 # Deployment
 
 This document covers deploying the VetLink-Hub backend (`server/`) to a
-production-like environment. It does not cover frontend deployment.
+production-like environment, plus connecting a Vercel-hosted frontend.
+
+## Quick start: Vercel frontend + Render backend
+
+Vercel only hosts the static React build. The Express + Socket.IO API must
+run on a host with long-lived Node processes (Render, Railway, Fly.io).
+Without it, the login page shows "The requested resource could not be
+found" because `/api/v1/auth/login` 404s on the Vercel domain.
+
+1. **MongoDB Atlas**: create a production database user, and under
+   Network Access allow `0.0.0.0/0` (Render has no fixed outbound IP on
+   the free plan). Use a database name that is not `vetlink_hub_development`.
+2. **Render**: New -> Blueprint -> pick this repo (`render.yaml`). Fill in:
+   - `MONGODB_URI`
+   - `CLIENT_URL` = your Vercel production URL, e.g. `https://vet-link-hub.vercel.app`
+   - `CORS_ADDITIONAL_ORIGINS` = `https://vet-link-*-<team>.vercel.app` (preview deploys)
+   - `CLOUDINARY_*`, and optionally `GEMINI_API_KEY`
+   Then open `https://<service>.onrender.com/api/v1/health` and expect `"status":"ok"`.
+3. **Vercel** -> Project -> Settings -> Environment Variables (Production and Preview):
+   - `VITE_API_BASE_URL` = `https://<service>.onrender.com/api/v1`
+   - `VITE_SOCKET_URL` = `https://<service>.onrender.com`
+   `VITE_*` values are baked in at build time, so **redeploy** afterwards.
+4. Create the first admin against the production DB:
+   `MONGODB_URI=... ADMIN_EMAIL=... ADMIN_PASSWORD=... npm run create-admin`.
+
+Render's free plan sleeps after inactivity, so the first request can take
+about 50 seconds.
 
 ## Prerequisites
 

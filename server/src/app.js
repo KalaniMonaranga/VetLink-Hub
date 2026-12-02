@@ -112,6 +112,17 @@ const app = express();
 
 app.disable('x-powered-by');
 
+// Hosting platforms (Render, Railway, Heroku, ...) put a reverse proxy in
+// front of the app. Trusting it lets req.ip resolve to the real client, so
+// rate limits apply per user instead of to everyone at once.
+// TRUST_PROXY is the number of proxy hops (default 1 in production, 0 locally).
+const trustProxyHops = Number(
+  process.env.TRUST_PROXY ?? (process.env.NODE_ENV === 'production' ? 1 : 0)
+);
+if (Number.isInteger(trustProxyHops) && trustProxyHops > 0) {
+  app.set('trust proxy', trustProxyHops);
+}
+
 app.use(
   helmet({
     contentSecurityPolicy: {

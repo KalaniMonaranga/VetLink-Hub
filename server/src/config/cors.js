@@ -7,8 +7,30 @@ const parseAllowList = (value) =>
     .map((origin) => origin.trim())
     .filter(Boolean);
 
-const additionalOrigins = parseAllowList(process.env.CORS_ADDITIONAL_ORIGINS);
-const allowedOrigins = new Set([env.clientUrl, ...additionalOrigins]);
+const escapeRegex = (value) => value.replace(/[.+?^${}()|[\]\\]/g, '\\$&');
+
+// An entry containing "*" is a wildcard pattern, e.g.
+// https://my-app-*-my-team.vercel.app matches every Vercel preview
+// deployment of that project. "*" matches one DNS label fragment only
+// (letters, digits, hyphens), so it can never span a dot or a path.
+const toOriginPattern = (entry) =>
+  // Built from operator-controlled env config with every regex metacharacter
+  // escaped, so the pattern cannot be influenced by request data.
+  // eslint-disable-next-line security/detect-non-literal-regexp
+  new RegExp(`^${entry.split('*').map(escapeRegex).join('[a-z0-9-]+')}$`, 'i');
+
+const configuredOrigins = [
+  ...parseAllowList(env.clientUrl),
+  ...parseAllowList(process.env.CORS_ADDITIONAL_ORIGINS),
+].map((origin) => origin.replace(/\/+$/, ''));
+
+const allowedOrigins = new Set(configuredOrigins.filter((origin) => !origin.includes('*')));
+const allowedOriginPatterns = configuredOrigins
+  .filter((origin) => origin.includes('*'))
+  .map(toOriginPattern);
+
+export const isOriginAllowed = (origin) =>
+  allowedOrigins.has(origin) || allowedOriginPatterns.some((pattern) => pattern.test(origin));
 
 export const corsOptions = {
   origin(origin, callback) {
@@ -19,7 +41,7 @@ export const corsOptions = {
       return callback(null, true);
     }
 
-    if (allowedOrigins.has(origin)) {
+    if (isOriginAllowed(origin)) {
       return callback(null, true);
     }
 
