@@ -17,6 +17,8 @@
     "seed-conflict-rules": "node scripts/seedConflictRules.js",
     "seed-triage-rules": "node scripts/seedTriageRules.js",
     "seed-demo-clinics": "node scripts/seedDemoClinics.js",
+    "seed-demo-clinic-availability": "node scripts/seedDemoClinicAvailability.js",
+    "seed-demo-providers": "node scripts/seedDemoProviders.js",
     "generate-appointment-reminders": "node scripts/generateAppointmentReminders.js",
     "generate-daily-system-report": "node scripts/generateDailySystemReport.js",
     "validate-openapi": "node scripts/validateOpenApi.js",

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { petService } from '../../services/petService';
 import { appointmentService } from '../../services/appointmentService';
 import { AppLoader } from '../../components/common/AppLoader';
@@ -35,6 +35,8 @@ function friendlyErrorFor(error) {
 
 export function BookAppointmentPage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const preselectedClinicId = searchParams.get('clinicId');
 
   const [pets, setPets] = useState([]);
   const [isLoadingPets, setIsLoadingPets] = useState(true);
@@ -74,6 +76,20 @@ export function BookAppointmentPage() {
   useEffect(() => {
     loadPets();
   }, []);
+
+  useEffect(() => {
+    if (!selectedPetId && pets.length === 1) {
+      setSelectedPetId(pets[0].petId);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pets]);
+
+  useEffect(() => {
+    if (preselectedClinicId) {
+      handleLookupClinic(preselectedClinicId);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [preselectedClinicId]);
 
   const handleLookupClinic = async (clinicId) => {
     setIsClinicLoading(true);

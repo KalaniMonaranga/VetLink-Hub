@@ -37,6 +37,13 @@ export function AppointmentBookingForm({
 
   const canReview = Boolean(selectedPet && clinic && selectedService && selectedSlot);
 
+  const missingSteps = [
+    !selectedPet && 'select a pet',
+    !clinic && 'look up a clinic',
+    !selectedService && 'select a service',
+    !selectedSlot && 'pick an available time',
+  ].filter(Boolean);
+
   const handleSubmit = (event) => {
     event.preventDefault();
     if (isSubmitting || !canReview) return;
@@ -121,6 +128,12 @@ export function AppointmentBookingForm({
           slot={selectedSlot}
           reason={reason.trim()}
         />
+      )}
+
+      {!canReview && selectedSlot && (
+        <p className="appointment-booking-form__hint">
+          Before you can submit, please {missingSteps.join(', ')}.
+        </p>
       )}
 
       {submitError && (

@@ -64,4 +64,13 @@ export const appointmentService = {
       throw normalizeApiError(error);
     }
   },
+
+  getClinicAppointments: async (clinicId, params) => {
+    try {
+      const response = await api.get(`/clinics/${clinicId}/appointments`, { params });
+      return response.data.data.appointments;
+    } catch (error) {
+      throw normalizeApiError(error);
+    }
+  },
 };

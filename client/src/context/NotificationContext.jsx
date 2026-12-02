@@ -31,7 +31,7 @@ function sanitizeNotification(raw) {
 }
 
 export function NotificationProvider({ children }) {
-  const { isAuthenticated, logout } = useAuth();
+  const { isAuthenticated, logout, user } = useAuth();
   const toast = useToast();
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -66,11 +66,14 @@ export function NotificationProvider({ children }) {
     }
   }, [isAuthenticated, loadNotifications]);
 
-  // Other tabs broadcast a logout so every open tab returns to the login
-  // screen together, without any tab needing to poll for auth state.
+  // Other tabs broadcast a logout so every open tab signed in as that same
+  // user returns to the login screen together, without polling for auth
+  // state. Tabs signed in as a different user/role are left alone, so
+  // logging out (or switching accounts) in one tab never affects a
+  // different role's session open in another tab.
   useEffect(() => {
     return onTabMessage((message) => {
-      if (message.kind === 'logout') {
+      if (message.kind === 'logout' && message.userId && message.userId === user?._id) {
         logout();
       }
       if (message.kind === 'notification-read') {
@@ -79,7 +82,7 @@ export function NotificationProvider({ children }) {
         );
       }
     });
-  }, [logout]);
+  }, [logout, user]);
 
   const markAsRead = useCallback(async (notificationId) => {
     setNotifications((current) =>

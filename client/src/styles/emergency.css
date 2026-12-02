@@ -27,9 +27,9 @@
   flex-direction: column;
   gap: 12px;
   padding: 24px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-lg);
+  background: var(--danger-bg);
   text-align: left;
 }
 
@@ -54,15 +54,15 @@
   color: var(--text);
   padding: 12px 16px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: var(--code-bg);
   text-align: left;
 }
 
 .emergency-notice--urgent {
-  border-color: rgba(207, 34, 46, 0.4);
-  background: rgba(207, 34, 46, 0.08);
-  color: #cf222e;
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger);
   font-weight: 600;
 }
 
@@ -95,8 +95,8 @@
   padding: 8px 12px;
   min-height: 44px;
   border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
   cursor: pointer;
   min-width: 0;
 }
@@ -120,7 +120,11 @@
 }
 
 .emergency-location-status--error {
-  color: #cf222e;
+  color: var(--danger);
+}
+
+.emergency-location-status--warning {
+  color: var(--warning);
 }
 
 .emergency-clinic-list {
@@ -144,8 +148,8 @@
   padding: 16px;
   padding-left: 56px;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
+  border-radius: var(--radius-md);
+  background: var(--surface);
   text-align: left;
 }
 
@@ -254,8 +258,8 @@
   gap: 10px;
   padding: 16px;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
+  border-radius: var(--radius-md);
+  background: var(--surface);
   text-align: left;
 }
 
@@ -286,24 +290,141 @@
 }
 
 .emergency-status--success {
-  background: rgba(26, 127, 55, 0.12);
-  color: #1a7f37;
+  background: var(--success-bg);
+  color: var(--success);
   border-color: transparent;
 }
 
 .emergency-status--warning {
-  background: rgba(191, 135, 0, 0.12);
-  color: #9a6700;
+  background: var(--warning-bg);
+  color: var(--warning);
   border-color: transparent;
 }
 
 .emergency-status--danger {
-  background: rgba(207, 34, 46, 0.1);
-  color: #cf222e;
+  background: var(--danger-bg);
+  color: var(--danger);
   border-color: transparent;
 }
 
 .emergency-status--neutral {
   background: var(--code-bg);
   color: var(--text-h);
+}
+
+.emergency-route-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1100px;
+}
+
+.emergency-route-page__layout {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 20px;
+}
+
+.emergency-route-page__summary-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1 1 360px;
+}
+
+.emergency-route-page__map-column {
+  flex: 1 1 500px;
+}
+
+@media (min-width: 900px) {
+  .emergency-route-page__layout {
+    flex-direction: row;
+  }
+
+  .emergency-route-page__map-column {
+    order: -1;
+  }
+}
+
+.emergency-route-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  text-align: left;
+}
+
+.emergency-route-summary__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px 16px;
+  margin: 0;
+}
+
+.emergency-route-summary__meta dt {
+  font-size: 11px;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.emergency-route-summary__meta dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.emergency-clinic-selector {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.emergency-clinic-selector__item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.emergency-clinic-selector__item--selected {
+  border-color: var(--accent);
+}
+
+.emergency-clinic-selector__select {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.emergency-clinic-selector__name {
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.emergency-clinic-selector__distance {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.emergency-clinic-selector__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text);
 }

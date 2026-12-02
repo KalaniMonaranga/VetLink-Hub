@@ -231,6 +231,9 @@ export const searchNearbyClinics = async (query) => {
   if (query.emergencyAvailable !== undefined) {
     filter.emergencyAvailable = query.emergencyAvailable === 'true';
   }
+  if (query.is24Hours !== undefined) {
+    filter.is24Hours = query.is24Hours === 'true';
+  }
   if (query.operationalStatus) filter.operationalStatus = query.operationalStatus;
   if (query.capacityStatus) filter.capacityStatus = query.capacityStatus;
   if (query.city) filter['address.city'] = query.city;
@@ -246,15 +249,20 @@ export const searchNearbyClinics = async (query) => {
       return {
         clinicId: clinic.clinicId,
         name: clinic.name,
+        address: {
+          city: clinic.address?.city,
+          district: clinic.address?.district,
+        },
         distanceKm: Math.round(distanceKm * 100) / 100,
         distanceType: 'approximate_straight_line',
         isOpenNow: isClinicOpen(clinic),
+        is24Hours: clinic.is24Hours,
         emergencyAvailable: clinic.emergencyAvailable,
         capacityStatus: clinic.capacityStatus,
         operationalStatus: clinic.operationalStatus,
         services: clinic.services,
         supportedSpecies: clinic.supportedSpecies,
-        location: { latitude: clinicLat, longitude: clinicLng },
+        location: { type: 'Point', coordinates: [clinicLng, clinicLat] },
       };
     })
     .filter((result) => query.openNow !== 'true' || result.isOpenNow);

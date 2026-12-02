@@ -28,6 +28,20 @@ export const loginUser = async (email, password) => {
   return res;
 };
 
+export const requestPasswordReset = async (email) => {
+  const request = await getRequestAgent();
+  const res = await request.post('/api/v1/auth/forgot-password').send({ email });
+  return res;
+};
+
+export const resetPassword = async ({ token, newPassword, confirmPassword }) => {
+  const request = await getRequestAgent();
+  const res = await request
+    .post('/api/v1/auth/reset-password')
+    .send({ token, newPassword, confirmPassword: confirmPassword ?? newPassword });
+  return res;
+};
+
 export const registerOwner = async (overrides = {}) => {
   const payload = buildOwnerPayload(overrides);
   const res = await registerUser(payload);

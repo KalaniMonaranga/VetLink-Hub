@@ -20,8 +20,8 @@
   gap: 12px;
   padding: 20px;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
+  border-radius: var(--radius-md);
+  background: var(--surface);
 }
 
 .prescription-summary h3 {
@@ -82,8 +82,8 @@
   gap: 10px;
   padding: 16px;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
+  border-radius: var(--radius-md);
+  background: var(--surface);
   min-width: 0;
 }
 
@@ -138,8 +138,8 @@
   gap: 20px;
   padding: 20px;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
+  border-radius: var(--radius-md);
+  background: var(--surface);
 }
 
 .prescription-form__section {
@@ -158,9 +158,9 @@
   width: 100%;
   box-sizing: border-box;
   padding: 9px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border);
-  background: var(--bg);
+  background: var(--surface);
   color: var(--text-h);
   font: inherit;
   min-height: 44px;
@@ -187,7 +187,7 @@
   gap: 14px;
   padding: 16px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
 }
 
 .medication-item__header {
@@ -240,8 +240,8 @@
   gap: 10px;
   padding: 16px;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
+  border-radius: var(--radius-md);
+  background: var(--surface);
 }
 
 .prescription-details-page section h3 {
@@ -261,13 +261,13 @@
   gap: 12px;
   padding: 20px;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
+  border-radius: var(--radius-md);
+  background: var(--surface);
   text-align: left;
 }
 
 .conflict-alert-panel--critical {
-  border-color: rgba(207, 34, 46, 0.5);
+  border-color: var(--danger-border);
 }
 
 .conflict-alert-panel__header {
@@ -292,7 +292,7 @@
   color: var(--text);
   padding: 10px 14px;
   background: var(--code-bg);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   margin: 0;
 }
 
@@ -317,7 +317,7 @@
   gap: 10px;
   padding: 14px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   min-width: 0;
 }
 
@@ -400,19 +400,19 @@
 }
 
 .conflict-severity--warning {
-  background: rgba(191, 135, 0, 0.12);
-  color: #9a6700;
+  background: var(--warning-bg);
+  color: var(--warning);
 }
 
 .conflict-severity--warning .conflict-severity__dot {
-  background: #bf8700;
+  background: var(--warning);
 }
 
 .conflict-severity--danger {
-  background: rgba(207, 34, 46, 0.1);
-  color: #cf222e;
+  background: var(--danger-bg);
+  color: var(--danger);
 }
 
 .conflict-severity--danger .conflict-severity__dot {
-  background: #cf222e;
+  background: var(--danger);
 }

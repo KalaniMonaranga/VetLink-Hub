@@ -186,6 +186,9 @@ export function EmergencyRequestDetailsPage() {
             View Matched Clinics
           </Link>
         )}
+        <Link to={`/owner/emergencies/${emergencyRequestId}/route`} className="btn btn--secondary">
+          View Emergency Route
+        </Link>
         {canCancel && (
           <button type="button" className="btn btn--danger" onClick={handleCancelRequest}>
             Cancel Request

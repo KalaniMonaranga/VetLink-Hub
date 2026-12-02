@@ -15,8 +15,9 @@ export function Topbar({ title, user, roleLabel, onLogout }) {
     if (isLoggingOut) return;
     setIsLoggingOut(true);
     try {
+      const loggedOutUserId = user?._id;
       await onLogout();
-      broadcastLogout();
+      broadcastLogout(loggedOutUserId);
     } finally {
       setIsLoggingOut(false);
       navigate('/login', { replace: true });

@@ -9,6 +9,11 @@ import { createNotificationIfNotDuplicate } from '../notifications/notification.
 import { publishToAdmin } from '../../realtime/realtimePublisher.js';
 import { SOCKET_EVENTS } from '../../realtime/eventNames.js';
 import { isWithinProviderAvailability } from '../provider-availability/providerAvailability.service.js';
+import { sendTransactionalEmailSafely } from '../email/sendTransactionalEmailSafely.js';
+import { EMAIL_TEMPLATE_NAMES } from '../email/email.constants.js';
+import { buildServiceBookingCreatedEmail } from '../email/templates/serviceBookingCreatedEmailTemplate.js';
+import { buildServiceBookingStatusEmail } from '../email/templates/serviceBookingStatusEmailTemplate.js';
+import { env } from '../../config/environment.js';
 import {
   SERVICE_BOOKING_STATUS,
   ALLOWED_SERVICE_BOOKING_TRANSITIONS,
@@ -54,6 +59,52 @@ const notifyBookingEvent = async ({ recipient, type, title, message, relatedPet,
     relatedEntityType: 'service_booking',
     relatedEntityId: bookingId,
     scheduledFor: new Date(),
+  });
+};
+
+const emailBookingCreated = async ({ recipientUserId, booking }) => {
+  const recipient = await User.findById(recipientUserId);
+  if (!recipient?.email) return;
+
+  const { subject, html, text } = buildServiceBookingCreatedEmail({
+    serviceBookingId: booking.serviceBookingId,
+    petName: booking.petSnapshot?.name,
+    serviceTitle: booking.serviceSnapshot?.title,
+    providerName: booking.providerSnapshot?.businessName,
+    requestedStart: booking.requestedStart,
+    actionUrl: `${env.clientUrl}/service-bookings/${booking.serviceBookingId}`,
+  });
+
+  await sendTransactionalEmailSafely({
+    to: recipient.email,
+    subject,
+    html,
+    text,
+    templateName: EMAIL_TEMPLATE_NAMES.SERVICE_BOOKING_CREATED,
+    metadata: { serviceBookingId: booking.serviceBookingId },
+  });
+};
+
+const emailBookingStatus = async ({ recipientUserId, booking, statusLabel, statusMessage }) => {
+  const recipient = await User.findById(recipientUserId);
+  if (!recipient?.email) return;
+
+  const { subject, html, text } = buildServiceBookingStatusEmail({
+    serviceBookingId: booking.serviceBookingId,
+    petName: booking.petSnapshot?.name,
+    serviceTitle: booking.serviceSnapshot?.title,
+    statusLabel,
+    statusMessage,
+    actionUrl: `${env.clientUrl}/service-bookings/${booking.serviceBookingId}`,
+  });
+
+  await sendTransactionalEmailSafely({
+    to: recipient.email,
+    subject,
+    html,
+    text,
+    templateName: EMAIL_TEMPLATE_NAMES.SERVICE_BOOKING_STATUS,
+    metadata: { serviceBookingId: booking.serviceBookingId, statusLabel },
   });
 };
 
@@ -195,6 +246,7 @@ export const createServiceBooking = async (ownerId, petId, data) => {
     relatedPet: pet._id,
     bookingId: booking.serviceBookingId,
   });
+  await emailBookingCreated({ recipientUserId: ownerId, booking });
 
   await notifyBookingEvent({
     recipient: provider.user,
@@ -204,6 +256,7 @@ export const createServiceBooking = async (ownerId, petId, data) => {
     relatedPet: pet._id,
     bookingId: booking.serviceBookingId,
   });
+  await emailBookingCreated({ recipientUserId: provider.user, booking });
 
   publishToAdmin(SOCKET_EVENTS.SERVICE_BOOKING_CREATED, {
     serviceBookingId: booking.serviceBookingId,
@@ -379,13 +432,21 @@ const transitionBooking = async ({
 
   if (notification) {
     const recipient = notification.recipientField === 'owner' ? booking.owner : booking.provider;
+    const statusMessage = `Your service booking ${booking.serviceBookingId} status is now "${nextStatus}".`;
+
     await notifyBookingEvent({
       recipient,
       type: notification.type,
       title: notification.title,
-      message: `Your service booking ${booking.serviceBookingId} status is now "${nextStatus}".`,
+      message: statusMessage,
       relatedPet: booking.pet,
       bookingId: booking.serviceBookingId,
+    });
+    await emailBookingStatus({
+      recipientUserId: recipient,
+      booking,
+      statusLabel: nextStatus,
+      statusMessage,
     });
   }
 

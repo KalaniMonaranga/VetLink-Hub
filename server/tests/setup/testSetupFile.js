@@ -6,6 +6,11 @@ import { beforeAll, afterEach } from 'vitest';
 // the real Cloudinary SDK is never loaded during tests.
 import '../mocks/cloudinaryMock.js';
 import { resetCloudinaryMock } from '../mocks/cloudinaryMock.js';
+import '../mocks/nominatimMock.js';
+import { resetNominatimMock } from '../mocks/nominatimMock.js';
+import '../mocks/emailMock.js';
+import { resetEmailMock } from '../mocks/emailMock.js';
+import { resetGeocodingCache } from '../../src/modules/geocoding/geocoding.service.js';
 import { URI_FILE_PATH } from './globalSetup.js';
 import './testApp.js';
 import { connectTestDatabase, clearTestDatabase } from './testDatabase.js';
@@ -26,4 +31,7 @@ beforeAll(async () => {
 afterEach(async () => {
   await clearTestDatabase();
   resetCloudinaryMock();
+  resetNominatimMock();
+  resetGeocodingCache();
+  resetEmailMock();
 });

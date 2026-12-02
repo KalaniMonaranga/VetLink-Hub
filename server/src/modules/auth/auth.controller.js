@@ -7,6 +7,8 @@ import {
   refreshUserSession,
   logoutUser,
   getCurrentUser,
+  requestPasswordReset,
+  resetPassword,
 } from './auth.service.js';
 
 const sanitizeUser = (user) => {
@@ -103,4 +105,60 @@ export const getMe = asyncHandler(async (req, res) => {
   const user = await getCurrentUser(req.user.id);
 
   new ApiResponse(200, { user: sanitizeUser(user) }, 'Current user retrieved').send(res);
+});
+
+export const forgotPassword = asyncHandler(async (req, res) => {
+  const requestContext = buildRequestContext(req);
+  const { message } = await requestPasswordReset(req.body.email);
+
+  await writeAuditLog({
+    action: 'password_change',
+    entityType: 'user',
+    description: 'Password reset requested',
+    requestContext,
+    result: 'success',
+    metadata: { stage: 'requested' },
+  });
+
+  new ApiResponse(200, null, message).send(res);
+});
+
+export const resetPasswordHandler = asyncHandler(async (req, res) => {
+  const requestContext = buildRequestContext(req);
+  const { token, newPassword } = req.body;
+
+  try {
+    const { user } = await resetPassword({ token, newPassword });
+
+    await writeAuditLog({
+      actor: user._id,
+      action: 'password_change',
+      entityType: 'user',
+      entityId: user.userId,
+      entityMongoId: user._id,
+      description: 'Password reset completed',
+      requestContext,
+      result: 'success',
+      metadata: { stage: 'completed' },
+    });
+
+    new ApiResponse(
+      200,
+      null,
+      'Your password has been reset successfully. Please sign in again.'
+    ).send(res);
+  } catch (error) {
+    await writeAuditLog({
+      action: 'password_change',
+      entityType: 'user',
+      description: 'Password reset attempt failed',
+      requestContext,
+      result: 'failure',
+      statusCode: error.statusCode,
+      failureReason: error.message,
+      metadata: { stage: 'completed' },
+    });
+
+    throw error;
+  }
 });

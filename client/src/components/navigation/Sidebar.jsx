@@ -9,8 +9,10 @@ export function Sidebar({ items, roleLabel, user, onLogout }) {
       <div className="app-sidebar__brand">VetLink-Hub</div>
 
       <div className="app-sidebar__identity">
-        <span className="app-sidebar__name">{displayName}</span>
-        <span className="app-sidebar__role">{roleLabel}</span>
+        <div className="app-sidebar__identity-text">
+          <span className="app-sidebar__name">{displayName}</span>
+          <span className="app-sidebar__role">{roleLabel}</span>
+        </div>
       </div>
 
       <nav className="app-sidebar__nav" aria-label={`${roleLabel} navigation`}>

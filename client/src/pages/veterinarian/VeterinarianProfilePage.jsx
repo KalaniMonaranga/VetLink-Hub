@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { veterinarianService } from '../../services/veterinarianService';
 import { AppLoader } from '../../components/common/AppLoader';
@@ -94,7 +95,14 @@ export function VeterinarianProfilePage() {
       <VeterinarianProfileSummary veterinarian={veterinarian} user={user} />
 
       <section aria-labelledby="veterinarian-clinics-heading">
-        <h3 id="veterinarian-clinics-heading">Clinic Associations</h3>
+        <div className="veterinarian-profile-page__clinics-header">
+          <h3 id="veterinarian-clinics-heading">Clinic Associations</h3>
+          {veterinarian?.verificationStatus === 'approved' && (
+            <Link to="/veterinarian/clinics/new" className="btn btn--secondary">
+              Register Clinic
+            </Link>
+          )}
+        </div>
         <ClinicAssociationSummary clinics={clinics} />
       </section>
     </div>

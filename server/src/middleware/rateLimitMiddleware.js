@@ -61,6 +61,20 @@ export const passwordOperationRateLimiter = buildLimiter({
   envPrefix: 'RATE_LIMIT_PASSWORD',
 });
 
+export const forgotPasswordRateLimiter = buildLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  message: 'Too many password reset requests. Please try again later.',
+  envPrefix: 'RATE_LIMIT_FORGOT_PASSWORD',
+});
+
+export const resetPasswordRateLimiter = buildLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  message: 'Too many password reset attempts. Please try again later.',
+  envPrefix: 'RATE_LIMIT_RESET_PASSWORD',
+});
+
 export const reportGenerationRateLimiter = buildLimiter({
   windowMs: 15 * 60 * 1000,
   max: 10,
@@ -103,4 +117,25 @@ export const triageAssessmentRateLimiter = buildLimiter({
   max: 30,
   message: 'Too many triage assessment requests. Please try again later.',
   envPrefix: 'RATE_LIMIT_TRIAGE_ASSESSMENT',
+});
+
+// Each request costs money via the Claude API, so this is deliberately
+// tighter than a typical authenticated-read endpoint.
+export const chatbotRateLimiter = buildLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 20,
+  message: 'Too many chatbot messages. Please wait a few minutes and try again.',
+  envPrefix: 'RATE_LIMIT_CHATBOT',
+});
+
+// Deliberately strict: the upstream Nominatim public server's usage policy
+// caps callers at roughly one request per second, so this per-client limit
+// exists to keep abusive/looping clients from being able to exhaust that
+// shared budget on their own, on top of the server-side request throttle
+// in config/nominatim.js.
+export const geocodingRateLimiter = buildLimiter({
+  windowMs: 60 * 1000,
+  max: 20,
+  message: 'Too many address lookup requests. Please wait a moment and try again.',
+  envPrefix: 'RATE_LIMIT_GEOCODING',
 });

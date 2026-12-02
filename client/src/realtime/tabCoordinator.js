@@ -88,8 +88,8 @@ export function broadcastMarkRead(notificationId) {
   postMessage({ kind: 'notification-read', notificationId });
 }
 
-export function broadcastLogout() {
-  postMessage({ kind: 'logout' });
+export function broadcastLogout(userId) {
+  postMessage({ kind: 'logout', userId });
 }
 
 export function getTabId() {

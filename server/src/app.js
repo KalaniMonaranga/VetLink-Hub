@@ -52,6 +52,7 @@ import {
   clinicEmergencyRequestRouter,
 } from './modules/emergency-requests/emergencyRequest.routes.js';
 import clinicMatchingRoutes from './modules/clinic-matching/clinicMatching.routes.js';
+import emergencyRoutingRoutes from './modules/emergency-routing/emergencyRouting.routes.js';
 import clinicAvailabilityRoutes from './modules/clinic-availability/clinicAvailability.routes.js';
 import availabilityRuleRoutes from './modules/clinic-availability/availabilityRule.routes.js';
 import clinicClosureRoutes from './modules/clinic-closures/clinicClosure.routes.js';
@@ -104,6 +105,8 @@ import {
   petTriageAssessmentRouter,
   triageAssessmentRouter,
 } from './modules/triage-assessments/triageAssessment.routes.js';
+import geocodingRoutes from './modules/geocoding/geocoding.routes.js';
+import chatbotRoutes from './modules/chatbot/chatbot.routes.js';
 
 const app = express();
 
@@ -183,6 +186,7 @@ app.get(
 
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/owners', ownerRoutes);
+app.use('/api/v1/location', geocodingRoutes);
 
 // Nested pet sub-routes must be mounted before the general '/api/v1/pets'
 // router, since Express runs router-level middleware (role gates) for any
@@ -234,6 +238,7 @@ app.use('/api/v1/admin/clinics', adminClinicRoutes);
 app.use('/api/v1/emergency-requests', emergencyRequestRouter);
 app.use('/api/v1/admin/emergency-requests', adminEmergencyRouter);
 app.use('/api/v1/clinic-matching', clinicMatchingRoutes);
+app.use('/api/v1/emergency-routing', emergencyRoutingRoutes);
 app.use('/api/v1/appointments', appointmentRouter);
 app.use('/api/v1/admin/appointments', adminAppointmentRouter);
 
@@ -277,6 +282,7 @@ app.use('/api/v1/admin/reviews', adminReviewRouter);
 app.use('/api/v1/admin/audit-logs', auditLogRoutes);
 app.use('/api/v1/admin/analytics', adminAnalyticsRoutes);
 app.use('/api/v1/admin/reports', systemReportRoutes);
+app.use('/api/v1/chatbot', chatbotRoutes);
 
 app.use(notFoundMiddleware);
 app.use(errorMiddleware);

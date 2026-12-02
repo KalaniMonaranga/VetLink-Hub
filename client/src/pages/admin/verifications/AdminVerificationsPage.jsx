@@ -98,6 +98,18 @@ export function AdminVerificationsPage() {
                 label: 'Status',
                 render: (row) => <StatusBadge status={row.verificationStatus} />,
               },
+              {
+                key: 'actions',
+                label: 'Actions',
+                render: (row) => (
+                  <Link
+                    className="btn btn--secondary btn--small"
+                    to={`/admin/verifications/veterinarians/${row.veterinarianId}`}
+                  >
+                    Review
+                  </Link>
+                ),
+              },
             ]}
             rows={veterinarians.map((v) => ({ id: v.veterinarianId, ...v }))}
             getRowLink={(row) => `/admin/verifications/veterinarians/${row.veterinarianId}`}
@@ -120,6 +132,18 @@ export function AdminVerificationsPage() {
                 key: 'status',
                 label: 'Status',
                 render: (row) => <StatusBadge status={row.verificationStatus} />,
+              },
+              {
+                key: 'actions',
+                label: 'Actions',
+                render: (row) => (
+                  <Link
+                    className="btn btn--secondary btn--small"
+                    to={`/admin/verifications/providers/${row.providerId}`}
+                  >
+                    Review
+                  </Link>
+                ),
               },
             ]}
             rows={providers.map((p) => ({ id: p.providerId, ...p }))}

@@ -1,0 +1,191 @@
+.nearby-clinics-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left;
+}
+
+.nearby-clinics-page__location-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.nearby-clinics-page__selected-location {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.nearby-clinics-page__result-count {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.nearby-clinics-page__results {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.nearby-clinic-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--code-bg);
+}
+
+.nearby-clinic-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.nearby-clinic-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.nearby-clinic-card--selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-bg);
+}
+
+.nearby-clinic-card article {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+}
+
+.nearby-clinic-card__select {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nearby-clinic-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.nearby-clinic-card__name {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.nearby-clinic-card__address {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.nearby-clinic-card__distance {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.nearby-clinic-card__distance span {
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.nearby-clinic-card__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 6px 12px;
+  margin: 0;
+}
+
+.nearby-clinic-card__meta dt {
+  font-size: 11px;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.nearby-clinic-card__meta dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.nearby-clinic-card__tags {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.clinic-map-marker-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.clinic-map-marker-popup p {
+  margin: 0;
+}
+
+.clinic-map-marker-popup__name {
+  font-weight: 600;
+}
+
+.clinic-profile-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 760px;
+  text-align: left;
+}
+
+.clinic-profile-page__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+.clinic-profile-page__meta dt {
+  font-size: 11px;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.clinic-profile-page__meta dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+@media (max-width: 900px) {
+  .nearby-clinics-page__results {
+    grid-template-columns: 1fr;
+  }
+
+  .nearby-clinic-list {
+    max-height: none;
+  }
+
+  .nearby-clinic-map.base-map {
+    height: 300px !important;
+  }
+}

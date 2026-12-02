@@ -86,6 +86,9 @@ export function PatientMedicalLedgerPage() {
           <p>Pet ID: {petId}</p>
         </div>
         <div className="patient-medical-ledger__actions">
+          <Link to={`/veterinarian/patients/${petId}/appointments`} className="btn btn--secondary">
+            Appointments
+          </Link>
           <Link to={`/veterinarian/patients/${petId}/vaccinations`} className="btn btn--secondary">
             Vaccinations
           </Link>

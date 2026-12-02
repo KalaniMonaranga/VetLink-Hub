@@ -11,6 +11,11 @@ import { generateAvailableSlots } from '../clinic-availability/availabilityGener
 import { createNotificationIfNotDuplicate } from '../notifications/notification.service.js';
 import { publishToAdmin, publishToClinic } from '../../realtime/realtimePublisher.js';
 import { SOCKET_EVENTS } from '../../realtime/eventNames.js';
+import { sendTransactionalEmailSafely } from '../email/sendTransactionalEmailSafely.js';
+import { EMAIL_TEMPLATE_NAMES } from '../email/email.constants.js';
+import { buildAppointmentCreatedEmail } from '../email/templates/appointmentCreatedEmailTemplate.js';
+import { buildAppointmentStatusEmail } from '../email/templates/appointmentStatusEmailTemplate.js';
+import { env } from '../../config/environment.js';
 import {
   APPOINTMENT_STATUS,
   ALLOWED_APPOINTMENT_TRANSITIONS,
@@ -88,6 +93,53 @@ const notifyAppointmentEvent = async ({ recipient, type, title, message, related
     relatedEntityType: 'appointment',
     relatedEntityId: appointmentId,
     scheduledFor: new Date(),
+  });
+};
+
+const emailAppointmentCreated = async ({ recipientUserId, appointment, petName, clinicName }) => {
+  const recipient = await User.findById(recipientUserId);
+  if (!recipient?.email) return;
+
+  const { subject, html, text } = buildAppointmentCreatedEmail({
+    appointmentId: appointment.appointmentId,
+    petName,
+    clinicName,
+    service: appointment.service,
+    scheduledStart: appointment.scheduledStart,
+    actionUrl: `${env.clientUrl}/appointments/${appointment.appointmentId}`,
+  });
+
+  await sendTransactionalEmailSafely({
+    to: recipient.email,
+    subject,
+    html,
+    text,
+    templateName: EMAIL_TEMPLATE_NAMES.APPOINTMENT_CREATED,
+    metadata: { appointmentId: appointment.appointmentId },
+  });
+};
+
+const emailAppointmentStatus = async ({ recipientUserId, appointment, statusLabel, statusMessage }) => {
+  const recipient = await User.findById(recipientUserId);
+  if (!recipient?.email) return;
+
+  const { subject, html, text } = buildAppointmentStatusEmail({
+    appointmentId: appointment.appointmentId,
+    petName: appointment.petSnapshot?.name,
+    clinicName: appointment.clinicSnapshot?.name,
+    statusLabel,
+    statusMessage,
+    scheduledStart: appointment.scheduledStart,
+    actionUrl: `${env.clientUrl}/appointments/${appointment.appointmentId}`,
+  });
+
+  await sendTransactionalEmailSafely({
+    to: recipient.email,
+    subject,
+    html,
+    text,
+    templateName: EMAIL_TEMPLATE_NAMES.APPOINTMENT_STATUS,
+    metadata: { appointmentId: appointment.appointmentId, statusLabel },
   });
 };
 
@@ -232,6 +284,12 @@ export const createAppointment = async (ownerId, petId, data) => {
     relatedPet: pet._id,
     appointmentId: appointment.appointmentId,
   });
+  await emailAppointmentCreated({
+    recipientUserId: ownerId,
+    appointment,
+    petName: pet.name,
+    clinicName: clinic.name,
+  });
 
   const notifyTargetUserId = veterinarian || (await findClinicManagerUserId(clinic._id));
   if (notifyTargetUserId) {
@@ -242,6 +300,12 @@ export const createAppointment = async (ownerId, petId, data) => {
       message: `A new appointment request has been submitted for ${clinic.name}.`,
       relatedPet: pet._id,
       appointmentId: appointment.appointmentId,
+    });
+    await emailAppointmentCreated({
+      recipientUserId: notifyTargetUserId,
+      appointment,
+      petName: pet.name,
+      clinicName: clinic.name,
     });
   }
 
@@ -399,6 +463,12 @@ const rescheduleAppointment = async ({
     relatedPet: appointment.pet,
     appointmentId: appointment.appointmentId,
   });
+  await emailAppointmentStatus({
+    recipientUserId: appointment.owner,
+    appointment,
+    statusLabel: 'rescheduled',
+    statusMessage: `Your appointment has been rescheduled to ${newStart.toUTCString()}.`,
+  });
 
   broadcastAppointmentUpdate(appointment, SOCKET_EVENTS.APPOINTMENT_UPDATED);
 
@@ -466,14 +536,26 @@ const cancelAppointment = async ({ appointmentId, cancellationReason, actorId, s
     relatedPet: appointment.pet,
     appointmentId: appointment.appointmentId,
   });
+  await emailAppointmentStatus({
+    recipientUserId: appointment.owner,
+    appointment,
+    statusLabel: 'cancelled',
+    statusMessage: `Your appointment has been cancelled: ${cancellationReason}`,
+  });
 
   broadcastAppointmentUpdate(appointment, SOCKET_EVENTS.APPOINTMENT_CANCELLED);
 
   return appointment;
 };
 
-export const listAppointmentsForClinic = async (clinic) => {
-  return Appointment.find({ clinic: clinic._id }).sort({ scheduledStart: -1 });
+export const listAppointmentsForClinic = async (clinic, filters = {}) => {
+  const query = { clinic: clinic._id };
+
+  if (filters.petId) {
+    query['petSnapshot.petId'] = filters.petId;
+  }
+
+  return Appointment.find(query).sort({ scheduledStart: -1 });
 };
 
 export const getAppointmentForClinic = async (clinic, appointmentId) => {
@@ -519,6 +601,12 @@ export const confirmAppointment = async (clinic, appointmentId, actorUserId) => 
     relatedPet: appointment.pet,
     appointmentId: appointment.appointmentId,
   });
+  await emailAppointmentStatus({
+    recipientUserId: appointment.owner,
+    appointment,
+    statusLabel: 'confirmed',
+    statusMessage: 'Your appointment has been confirmed by the clinic.',
+  });
 
   broadcastAppointmentUpdate(appointment, SOCKET_EVENTS.APPOINTMENT_CONFIRMED);
 
@@ -559,6 +647,12 @@ export const rejectAppointment = async (clinic, appointmentId, actorUserId, reje
     message: `Your appointment request was rejected: ${rejectionReason}`,
     relatedPet: appointment.pet,
     appointmentId: appointment.appointmentId,
+  });
+  await emailAppointmentStatus({
+    recipientUserId: appointment.owner,
+    appointment,
+    statusLabel: 'rejected',
+    statusMessage: `Your appointment request was rejected: ${rejectionReason}`,
   });
 
   broadcastAppointmentUpdate(appointment, SOCKET_EVENTS.APPOINTMENT_UPDATED);
@@ -661,6 +755,12 @@ export const completeAppointment = async (clinic, appointmentId, actorUserId) =>
     message: 'Your appointment has been marked as completed.',
     relatedPet: appointment.pet,
     appointmentId: appointment.appointmentId,
+  });
+  await emailAppointmentStatus({
+    recipientUserId: appointment.owner,
+    appointment,
+    statusLabel: 'completed',
+    statusMessage: 'Your appointment has been marked as completed.',
   });
 
   broadcastAppointmentUpdate(appointment, SOCKET_EVENTS.APPOINTMENT_UPDATED);

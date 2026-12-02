@@ -1,0 +1,188 @@
+.nearby-providers-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left;
+}
+
+.nearby-providers-page__results {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.provider-location-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--code-bg);
+}
+
+.nearby-provider-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.nearby-provider-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.nearby-provider-card--selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-bg);
+}
+
+.nearby-provider-card article {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+}
+
+.nearby-provider-card__select {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nearby-provider-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.nearby-provider-card__name {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.nearby-provider-card__distance {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.nearby-provider-card__distance span {
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.nearby-provider-card__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 6px 12px;
+  margin: 0;
+}
+
+.nearby-provider-card__meta dt {
+  font-size: 11px;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.nearby-provider-card__meta dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.nearby-provider-card__tags,
+.nearby-provider-card__price {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.nearby-provider-card__actions {
+  padding: 0 14px 14px;
+}
+
+.provider-map-marker-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.provider-map-marker-popup p {
+  margin: 0;
+}
+
+.provider-map-marker-popup__name {
+  font-weight: 600;
+}
+
+.public-provider-profile-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 760px;
+  text-align: left;
+}
+
+.provider-location-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 760px;
+  text-align: left;
+}
+
+.provider-location-privacy__options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.provider-location-privacy__option {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.provider-location-privacy__option span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.provider-location-privacy__description {
+  font-size: 12px;
+  color: var(--text);
+  font-weight: 400;
+}
+
+@media (max-width: 900px) {
+  .nearby-providers-page__results {
+    grid-template-columns: 1fr;
+  }
+
+  .nearby-provider-list {
+    max-height: none;
+  }
+
+  .nearby-provider-map.base-map {
+    height: 300px !important;
+  }
+}

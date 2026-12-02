@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { SPECIES_FALLBACK_IMAGES } from '../../config/marketplaceImages';
 
 const SPECIES_LABELS = {
   dog: 'Dog',
@@ -9,24 +11,27 @@ const SPECIES_LABELS = {
 };
 
 export function AdoptionListingCard({ listing, to }) {
-  const imageUrl = listing.images?.[0]?.url;
+  const [realPhotoFailed, setRealPhotoFailed] = useState(false);
+  const hasRealPhotoUrl = Boolean(listing.images?.[0]?.url);
+  const isShowingRealPhoto = hasRealPhotoUrl && !realPhotoFailed;
+  const imageUrl = isShowingRealPhoto
+    ? listing.images[0].url
+    : SPECIES_FALLBACK_IMAGES[listing.species] || SPECIES_FALLBACK_IMAGES.other;
 
   return (
     <article className="marketplace-card">
       <div className="marketplace-card__image-wrapper">
-        {imageUrl ? (
-          <img
-            src={imageUrl}
-            alt=""
-            className="marketplace-card__image"
-            onError={(e) => {
-              e.currentTarget.style.display = 'none';
-            }}
-          />
-        ) : (
-          <div className="marketplace-card__image-placeholder" aria-hidden="true">
-            No Image
-          </div>
+        <img
+          src={imageUrl}
+          alt=""
+          className="marketplace-card__image"
+          loading="lazy"
+          onError={() => setRealPhotoFailed(true)}
+        />
+        {!isShowingRealPhoto && (
+          <span className="marketplace-card__image-tag">
+            Photo not yet provided — illustrative only
+          </span>
         )}
       </div>
 

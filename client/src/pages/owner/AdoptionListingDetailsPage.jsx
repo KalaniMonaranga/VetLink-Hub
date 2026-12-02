@@ -5,6 +5,7 @@ import { AppLoader } from '../../components/common/AppLoader';
 import { ErrorMessage } from '../../components/common/ErrorMessage';
 import { AdoptionStatusBadge } from '../../components/marketplace/AdoptionStatusBadge';
 import { SUPPORTED_SPECIES_LABELS } from '../../config/marketplaceConstants';
+import { SPECIES_FALLBACK_IMAGES } from '../../config/marketplaceImages';
 
 function friendlyErrorFor(error) {
   if (!error) return null;
@@ -31,6 +32,7 @@ export function AdoptionListingDetailsPage() {
   const [listing, setListing] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState(null);
+  const [realPhotoFailed, setRealPhotoFailed] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -63,12 +65,29 @@ export function AdoptionListingDetailsPage() {
   }
 
   const canApply = listing.status === 'published';
+  const hasRealPhotoUrl = Boolean(listing.images?.[0]?.url);
+  const isShowingRealPhoto = hasRealPhotoUrl && !realPhotoFailed;
+  const heroImageUrl = isShowingRealPhoto
+    ? listing.images[0].url
+    : SPECIES_FALLBACK_IMAGES[listing.species] || SPECIES_FALLBACK_IMAGES.other;
 
   return (
     <div className="service-details-page">
       <Link to="/owner/adoptions" className="pet-form__back-link">
         Back to Adoption Marketplace
       </Link>
+
+      <div className="listing-details-hero">
+        <img
+          src={heroImageUrl}
+          alt=""
+          className="listing-details-hero__image"
+          onError={() => setRealPhotoFailed(true)}
+        />
+        {!isShowingRealPhoto && (
+          <span className="listing-details-hero__tag">Photo not yet provided — illustrative only</span>
+        )}
+      </div>
 
       <header className="provider-listing-details-page__header">
         <div>

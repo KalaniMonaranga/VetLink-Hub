@@ -3,6 +3,8 @@ import { providerService } from '../../services/providerService';
 import { AppLoader } from '../../components/common/AppLoader';
 import { ErrorMessage } from '../../components/common/ErrorMessage';
 import { StatusBadge } from '../../components/common/StatusBadge';
+import { LocationPicker } from '../../components/maps/LocationPicker';
+import { fromGeoJsonPoint } from '../../utils/locationUtils';
 
 function friendlyErrorFor(error) {
   if (!error) return null;
@@ -31,6 +33,7 @@ export function ProviderProfilePage() {
 
   const [businessName, setBusinessName] = useState('');
   const [description, setDescription] = useState('');
+  const [location, setLocation] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState(null);
   const [successMessage, setSuccessMessage] = useState('');
@@ -43,6 +46,7 @@ export function ProviderProfilePage() {
       setProvider(result);
       setBusinessName(result?.businessName || '');
       setDescription(result?.description || '');
+      setLocation(fromGeoJsonPoint(result?.location));
     } catch (error) {
       setLoadError(friendlyErrorFor(error));
     } finally {
@@ -61,11 +65,16 @@ export function ProviderProfilePage() {
     setSaveError(null);
     setSuccessMessage('');
     try {
-      const updated = await providerService.updateMyProviderProfile({
+      const payload = {
         businessName: businessName.trim(),
         description: description.trim(),
-      });
+      };
+      if (location) {
+        payload.location = { type: 'Point', coordinates: [location.longitude, location.latitude] };
+      }
+      const updated = await providerService.updateMyProviderProfile(payload);
       setProvider(updated);
+      setLocation(fromGeoJsonPoint(updated?.location));
       setSuccessMessage('Business profile updated successfully.');
     } catch (error) {
       setSaveError(friendlyErrorFor(error));
@@ -133,6 +142,18 @@ export function ProviderProfilePage() {
             maxLength={2000}
           />
         </div>
+
+        <fieldset>
+          <legend>Business Location</legend>
+          <p className="pet-form__notice">
+            Set your business location so nearby owners can find you on the map.
+          </p>
+          <LocationPicker
+            initialLatitude={location?.latitude}
+            initialLongitude={location?.longitude}
+            onLocationConfirmed={({ latitude, longitude }) => setLocation({ latitude, longitude })}
+          />
+        </fieldset>
 
         <div className="pet-form__actions">
           <button type="submit" className="btn btn--primary" disabled={isSaving}>

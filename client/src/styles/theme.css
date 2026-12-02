@@ -1,30 +1,76 @@
+/*
+ * VetLink-Hub design tokens.
+ * Brand: pink → purple gradient identity on a near-black dark theme,
+ * with a softened light counterpart. All component CSS reads these
+ * custom properties, never raw hex values, so the whole app re-themes
+ * from this one file.
+ */
+
 :root[data-theme='light'] {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
+  --bg: #ffffff;
+  --surface: #f4f2fa;
+  --surface-raised: #ffffff;
+  --text: #5a5670;
+  --text-h: #0b0a14;
+  --border: #e3e0ef;
+  --code-bg: #f4f2fa;
+
+  --accent: #d94f92;
+  --accent-bg: rgba(217, 79, 146, 0.1);
+  --accent-border: rgba(217, 79, 146, 0.35);
+  --accent-2: #6a43b8;
+  --accent-2-bg: rgba(106, 67, 184, 0.12);
+  --accent-gradient: linear-gradient(135deg, #d94f92, #6a43b8);
+
+  --success: #15a46e;
+  --success-bg: rgba(21, 164, 110, 0.12);
+  --success-border: rgba(21, 164, 110, 0.3);
+  --warning: #d99215;
+  --warning-bg: rgba(217, 146, 21, 0.12);
+  --warning-border: rgba(217, 146, 21, 0.32);
+  --danger: #e0374b;
+  --danger-bg: rgba(224, 55, 75, 0.1);
+  --danger-border: rgba(224, 55, 75, 0.32);
+  --rating-star: #e3b341;
+
+  --social-bg: rgba(244, 242, 250, 0.6);
   --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+    rgba(11, 10, 20, 0.08) 0 10px 15px -3px, rgba(11, 10, 20, 0.04) 0 4px 6px -2px;
+  --shadow-accent: 0 10px 24px rgba(217, 79, 146, 0.22);
   color-scheme: light;
 }
 
 :root[data-theme='dark'] {
-  --text: #9ca3af;
-  --text-h: #f3f4f6;
-  --bg: #16171d;
-  --border: #2e303a;
-  --code-bg: #1f2028;
-  --accent: #c084fc;
-  --accent-bg: rgba(192, 132, 252, 0.15);
-  --accent-border: rgba(192, 132, 252, 0.5);
-  --social-bg: rgba(47, 48, 58, 0.5);
+  --bg: #0b0a14;
+  --surface: #16142a;
+  --surface-raised: #1d1b36;
+  --text: #a9a6c0;
+  --text-h: #ffffff;
+  --border: #2a2844;
+  --code-bg: #16142a;
+
+  --accent: #eb68a7;
+  --accent-bg: rgba(235, 104, 167, 0.15);
+  --accent-border: rgba(235, 104, 167, 0.4);
+  --accent-2: #7851c8;
+  --accent-2-bg: rgba(120, 81, 200, 0.18);
+  --accent-gradient: linear-gradient(135deg, #eb68a7, #7851c8);
+
+  --success: #33d69f;
+  --success-bg: rgba(51, 214, 159, 0.15);
+  --success-border: rgba(51, 214, 159, 0.35);
+  --warning: #f5a524;
+  --warning-bg: rgba(245, 165, 36, 0.15);
+  --warning-border: rgba(245, 165, 36, 0.35);
+  --danger: #f4494f;
+  --danger-bg: rgba(244, 73, 79, 0.12);
+  --danger-border: rgba(244, 73, 79, 0.4);
+  --rating-star: #f5c94e;
+
+  --social-bg: rgba(29, 27, 54, 0.6);
   --shadow:
-    rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+    rgba(0, 0, 0, 0.45) 0 10px 15px -3px, rgba(0, 0, 0, 0.3) 0 4px 6px -2px;
+  --shadow-accent: 0 10px 28px rgba(235, 104, 167, 0.35);
   color-scheme: dark;
 }
 

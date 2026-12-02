@@ -16,13 +16,15 @@
     "security-check": "npm audit --audit-level=high",
     "verify": "npm run lint && npm run test && npm run security-check",
     "verify-db-indexes": "node ../scripts/verifyDatabaseIndexes.js",
-    "cleanup-pending-media": "node scripts/cleanupPendingMediaAssets.js"
+    "cleanup-pending-media": "node scripts/cleanupPendingMediaAssets.js",
+    "email:test": "node scripts/sendTestEmail.js"
   },
   "directories": {
     "test": "tests"
   },
   "license": "ISC",
   "dependencies": {
+    "@google/genai": "^2.23.0",
     "bcrypt": "^6.0.0",
     "cloudinary": "^2.10.0",
     "cors": "^2.8.6",
@@ -34,6 +36,7 @@
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.8.1",
     "multer": "^2.2.0",
+    "nodemailer": "^9.0.4",
     "socket.io": "^4.8.3"
   },
   "devDependencies": {

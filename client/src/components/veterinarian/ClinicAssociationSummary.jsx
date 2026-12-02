@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { EmptyState } from '../common/EmptyState';
 
 export function ClinicAssociationSummary({ clinics }) {
@@ -31,6 +32,9 @@ export function ClinicAssociationSummary({ clinics }) {
                 <dd>{clinic.verificationStatus || 'Not provided'}</dd>
               </div>
             </dl>
+            <Link to={`/veterinarian/clinics/${clinic.clinicId}/edit`} className="clinic-association-summary__edit-link">
+              Edit clinic details
+            </Link>
           </article>
         </li>
       ))}

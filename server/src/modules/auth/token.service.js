@@ -46,3 +46,24 @@ export const compareRefreshToken = (token, hash) => {
 
   return crypto.timingSafeEqual(candidateBuffer, storedBuffer);
 };
+
+// Password reset tokens are high-entropy random values (not JWTs), sent to
+// the user once by email and never displayed again. They are hashed with
+// SHA-256 before storage for the same reason refresh tokens are — no
+// bcrypt truncation risk, standard approach for opaque bearer tokens.
+export const generatePasswordResetToken = () => crypto.randomBytes(32).toString('hex');
+
+export const hashPasswordResetToken = (token) =>
+  crypto.createHash('sha256').update(token).digest('hex');
+
+export const comparePasswordResetToken = (token, hash) => {
+  const candidateHash = crypto.createHash('sha256').update(token).digest('hex');
+  const candidateBuffer = Buffer.from(candidateHash, 'hex');
+  const storedBuffer = Buffer.from(hash, 'hex');
+
+  if (candidateBuffer.length !== storedBuffer.length) {
+    return false;
+  }
+
+  return crypto.timingSafeEqual(candidateBuffer, storedBuffer);
+};

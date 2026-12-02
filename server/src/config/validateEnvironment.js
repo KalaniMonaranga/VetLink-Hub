@@ -13,6 +13,14 @@ const REQUIRED_KEYS = [
 // entirely and never reach validateEnvironment() (see tests/setup/testApp.js).
 const CLOUDINARY_REQUIRED_KEYS = ['CLOUDINARY_CLOUD_NAME', 'CLOUDINARY_API_KEY', 'CLOUDINARY_API_SECRET'];
 
+// Email sending is opt-in via EMAIL_ENABLED. When disabled (the default),
+// the server must still start without any SMTP credentials configured —
+// email.service.js's sendEmail() short-circuits to a safe skipped result
+// in that case. Only when a developer explicitly turns email on do these
+// become required, since a real SMTP relay (e.g. Mailtrap) is otherwise
+// unavailable in most local/dev/test environments.
+const EMAIL_REQUIRED_KEYS = ['SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASSWORD', 'EMAIL_FROM_ADDRESS'];
+
 const MIN_SECRET_LENGTH_PRODUCTION = 32;
 
 const readExpiry = (primaryKey, legacyKey, fallback) =>
@@ -46,6 +54,29 @@ export const validateEnvironment = () => {
       if (!process.env[key] || String(process.env[key]).trim() === '') {
         errors.push(`Missing required environment variable: ${key} (required for media uploads)`);
       }
+    }
+  }
+
+  if (nodeEnv !== 'test' && process.env.EMAIL_ENABLED === 'true') {
+    for (const key of EMAIL_REQUIRED_KEYS) {
+      if (!process.env[key] || String(process.env[key]).trim() === '') {
+        errors.push(`Missing required environment variable: ${key} (required when EMAIL_ENABLED=true)`);
+      }
+    }
+
+    const smtpPort = Number(process.env.SMTP_PORT);
+    if (process.env.SMTP_PORT && (!Number.isInteger(smtpPort) || smtpPort <= 0 || smtpPort > 65535)) {
+      errors.push('SMTP_PORT must be a valid port number between 1 and 65535');
+    }
+
+    const timeoutMs = Number(process.env.EMAIL_TIMEOUT_MS);
+    if (process.env.EMAIL_TIMEOUT_MS && (!Number.isFinite(timeoutMs) || timeoutMs <= 0)) {
+      errors.push('EMAIL_TIMEOUT_MS must be a positive number');
+    }
+
+    const maxRetries = Number(process.env.EMAIL_MAX_RETRIES);
+    if (process.env.EMAIL_MAX_RETRIES && (!Number.isInteger(maxRetries) || maxRetries < 0)) {
+      errors.push('EMAIL_MAX_RETRIES must be a non-negative integer');
     }
   }
 

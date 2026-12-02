@@ -11,8 +11,8 @@
   gap: 12px;
   padding: 20px;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
+  border-radius: var(--radius-md);
+  background: var(--surface);
   text-align: left;
 }
 
@@ -27,8 +27,8 @@
   gap: 12px;
   padding: 20px;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
+  border-radius: var(--radius-md);
+  background: var(--surface);
   text-align: left;
 }
 
@@ -56,8 +56,8 @@
   gap: 10px;
   padding: 16px;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
+  border-radius: var(--radius-md);
+  background: var(--surface);
   text-align: left;
 }
 
@@ -126,8 +126,8 @@
 }
 
 .vaccination-status--verified {
-  background: rgba(26, 127, 55, 0.12);
-  color: #1a7f37;
+  background: var(--success-bg);
+  color: var(--success);
 }
 
 .vaccination-status--unverified {

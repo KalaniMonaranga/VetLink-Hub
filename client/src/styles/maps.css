@@ -1,0 +1,219 @@
+.base-map {
+  position: relative;
+  width: 100%;
+  min-height: 260px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.base-map__container {
+  height: 100%;
+  width: 100%;
+}
+
+.base-map__loading {
+  position: absolute;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.base-map--error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--code-bg);
+}
+
+.map-error-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.map-error-fallback__message {
+  color: var(--text);
+  margin: 0;
+}
+
+.location-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+.location-picker__hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.location-picker__manual-entry {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.location-picker__selected {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.location-picker__status {
+  margin: 0;
+  font-size: 13px;
+}
+
+.location-picker__status--error {
+  color: var(--danger);
+}
+
+.location-picker__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.current-location-button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.current-location-button__status {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.current-location-button__status--error {
+  color: var(--danger);
+}
+
+.address-search-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.address-search-form form {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.address-search-form .form-field {
+  flex: 1;
+}
+
+.address-search-form__status {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.address-search-form__status--error {
+  color: var(--danger);
+}
+
+.address-search-form__results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.address-search-form__result {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-h);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.address-search-form__result:hover {
+  background: var(--accent-bg);
+}
+
+.address-search-form__attribution {
+  margin: 0;
+  font-size: 11px;
+  color: var(--text);
+}
+
+.address-search-form__attribution a {
+  color: var(--accent);
+}
+
+.map-marker-icon {
+  background: transparent;
+  border: none;
+}
+
+.map-marker-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.map-marker-badge svg {
+  transform: rotate(45deg);
+}
+
+.map-marker-icon:hover .map-marker-badge,
+.map-marker-icon--active .map-marker-badge {
+  transform: rotate(-45deg) scale(1.15);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+
+.clinic-map-marker-popup,
+.provider-map-marker-popup {
+  min-width: 180px;
+}
+
+.clinic-map-marker-popup__name,
+.provider-map-marker-popup__name {
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+@media (max-width: 480px) {
+  .base-map {
+    min-height: 220px;
+  }
+
+  .location-picker__manual-entry {
+    grid-template-columns: 1fr;
+  }
+
+  .address-search-form form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

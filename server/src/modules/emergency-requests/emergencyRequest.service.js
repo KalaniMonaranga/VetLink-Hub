@@ -7,6 +7,12 @@ import { findMatchingClinics, MATCHING_ENGINE_VERSION, MATCHING_DISCLAIMER } fro
 import { createNotificationIfNotDuplicate } from '../notifications/notification.service.js';
 import { publishToClinic, publishToAdmin } from '../../realtime/realtimePublisher.js';
 import { SOCKET_EVENTS } from '../../realtime/eventNames.js';
+import { User } from '../users/user.model.js';
+import { sendTransactionalEmailSafely } from '../email/sendTransactionalEmailSafely.js';
+import { EMAIL_TEMPLATE_NAMES } from '../email/email.constants.js';
+import { buildEmergencySubmittedEmail } from '../email/templates/emergencySubmittedEmailTemplate.js';
+import { buildEmergencyStatusEmail } from '../email/templates/emergencyStatusEmailTemplate.js';
+import { env } from '../../config/environment.js';
 import {
   EMERGENCY_REQUEST_STATUS,
   ALLOWED_STATUS_TRANSITIONS,
@@ -63,6 +69,53 @@ const notifyEmergencyEvent = async ({ recipient, type, title, message, relatedPe
   });
 };
 
+const emailEmergencySubmitted = async ({ recipientUserId, request, petName }) => {
+  const recipient = await User.findById(recipientUserId);
+  if (!recipient?.email) return;
+
+  const { subject, html, text } = buildEmergencySubmittedEmail({
+    emergencyRequestId: request.emergencyRequestId,
+    petName,
+    riskLevel: request.ownerReportedUrgency,
+    actionUrl: `${env.clientUrl}/emergency-requests/${request.emergencyRequestId}`,
+  });
+
+  await sendTransactionalEmailSafely({
+    to: recipient.email,
+    subject,
+    html,
+    text,
+    templateName: EMAIL_TEMPLATE_NAMES.EMERGENCY_SUBMITTED,
+    metadata: { emergencyRequestId: request.emergencyRequestId },
+  });
+};
+
+const emailEmergencyStatus = async ({ recipientUserId, request, statusLabel, statusMessage, clinicName }) => {
+  const recipient = await User.findById(recipientUserId);
+  if (!recipient?.email) return;
+
+  const resolvedClinicName =
+    clinicName || (request.selectedClinic ? (await Clinic.findById(request.selectedClinic))?.name : undefined);
+
+  const { subject, html, text } = buildEmergencyStatusEmail({
+    emergencyRequestId: request.emergencyRequestId,
+    petName: request.petSnapshot?.name,
+    statusLabel,
+    statusMessage,
+    clinicName: resolvedClinicName,
+    actionUrl: `${env.clientUrl}/emergency-requests/${request.emergencyRequestId}`,
+  });
+
+  await sendTransactionalEmailSafely({
+    to: recipient.email,
+    subject,
+    html,
+    text,
+    templateName: EMAIL_TEMPLATE_NAMES.EMERGENCY_STATUS,
+    metadata: { emergencyRequestId: request.emergencyRequestId, statusLabel },
+  });
+};
+
 // Emergency descriptions/symptoms are owner-authored free text and are
 // deliberately excluded from admin-broadcast payloads (see task section 11)
 // — admins get status/routing metadata only, not clinical narrative.
@@ -111,6 +164,7 @@ export const createEmergencyRequest = async (ownerId, petId, data) => {
     relatedPet: pet._id,
     emergencyRequestId: request.emergencyRequestId,
   });
+  await emailEmergencySubmitted({ recipientUserId: ownerId, request, petName: pet.name });
 
   publishToAdmin(SOCKET_EVENTS.EMERGENCY_CREATED, buildAdminEmergencySummary(request));
 
@@ -195,6 +249,7 @@ export const createEmergencyRequestFromTriageAssessment = async (ownerId, assess
     relatedPet: pet._id,
     emergencyRequestId: request.emergencyRequestId,
   });
+  await emailEmergencySubmitted({ recipientUserId: ownerId, request, petName: pet.name });
 
   publishToAdmin(SOCKET_EVENTS.EMERGENCY_CREATED, buildAdminEmergencySummary(request));
 
@@ -310,6 +365,12 @@ export const selectClinicForRequest = async (ownerId, emergencyRequestId, clinic
     relatedPet: request.pet,
     emergencyRequestId: request.emergencyRequestId,
   });
+  await emailEmergencyStatus({
+    recipientUserId: ownerId,
+    request,
+    statusLabel: 'clinic_selected',
+    statusMessage: 'A clinic has been selected for your emergency request.',
+  });
 
   publishToClinic(request.selectedClinic, SOCKET_EVENTS.EMERGENCY_CLINIC_SELECTED, {
     emergencyRequestId: request.emergencyRequestId,
@@ -339,6 +400,15 @@ export const cancelEmergencyRequest = async (ownerId, emergencyRequestId, cancel
   request.cancelledAt = new Date();
   request.cancellationReason = cancellationReason;
   await request.save();
+
+  await emailEmergencyStatus({
+    recipientUserId: ownerId,
+    request,
+    statusLabel: 'cancelled',
+    statusMessage: cancellationReason
+      ? `Your emergency request has been cancelled: ${cancellationReason}`
+      : 'Your emergency request has been cancelled.',
+  });
 
   if (request.selectedClinic) {
     publishToClinic(request.selectedClinic, SOCKET_EVENTS.EMERGENCY_CANCELLED, {
@@ -411,6 +481,12 @@ const applyClinicSideTransition = async (clinic, emergencyRequestId, veterinaria
     message: `Your emergency request status changed to "${nextStatus}".`,
     relatedPet: request.pet,
     emergencyRequestId: request.emergencyRequestId,
+  });
+  await emailEmergencyStatus({
+    recipientUserId: request.owner,
+    request,
+    statusLabel: nextStatus,
+    statusMessage: `Your emergency request status changed to "${nextStatus}".`,
   });
 
   publishToClinic(request.selectedClinic, SOCKET_EVENTS.EMERGENCY_UPDATED, {

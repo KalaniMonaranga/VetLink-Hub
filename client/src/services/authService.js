@@ -16,4 +16,16 @@ export const authService = {
     const response = await api.get('/auth/me');
     return response.data.data.user;
   },
+  requestPasswordReset: async (email) => {
+    const response = await api.post('/auth/forgot-password', { email });
+    return response.data;
+  },
+  resetPassword: async ({ token, newPassword, confirmPassword }) => {
+    const response = await api.post('/auth/reset-password', {
+      token,
+      newPassword,
+      confirmPassword,
+    });
+    return response.data;
+  },
 };

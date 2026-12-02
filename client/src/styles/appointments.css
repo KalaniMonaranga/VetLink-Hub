@@ -30,8 +30,8 @@
   gap: 12px;
   padding: 20px;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
+  border-radius: var(--radius-md);
+  background: var(--surface);
   text-align: left;
 }
 
@@ -88,8 +88,8 @@
   gap: 10px;
   padding: 16px;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
+  border-radius: var(--radius-md);
+  background: var(--surface);
   text-align: left;
 }
 
@@ -162,20 +162,20 @@
 }
 
 .appointment-status--success {
-  background: rgba(26, 127, 55, 0.12);
-  color: #1a7f37;
+  background: var(--success-bg);
+  color: var(--success);
   border-color: transparent;
 }
 
 .appointment-status--warning {
-  background: rgba(191, 135, 0, 0.12);
-  color: #9a6700;
+  background: var(--warning-bg);
+  color: var(--warning);
   border-color: transparent;
 }
 
 .appointment-status--danger {
-  background: rgba(207, 34, 46, 0.1);
-  color: #cf222e;
+  background: var(--danger-bg);
+  color: var(--danger);
   border-color: transparent;
 }
 
@@ -225,6 +225,13 @@
   text-align: left;
 }
 
+.appointment-booking-form__hint {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
 .appointment-booking-form__actions {
   display: flex;
   flex-wrap: wrap;
@@ -249,8 +256,8 @@
   gap: 4px;
   padding: 12px 14px;
   border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--bg);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
   cursor: pointer;
   min-height: 44px;
   min-width: 0;
@@ -308,8 +315,8 @@
 .clinic-card {
   padding: 14px 16px;
   border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--bg);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
   text-align: left;
   display: flex;
   flex-direction: column;
@@ -376,9 +383,9 @@
   padding: 8px 14px;
   min-height: 44px;
   min-width: 80px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border);
-  background: var(--bg);
+  background: var(--surface);
   color: var(--text-h);
   font-weight: 600;
   cursor: pointer;
@@ -439,8 +446,8 @@
   gap: 8px;
   padding: 20px;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
+  border-radius: var(--radius-md);
+  background: var(--surface);
   text-align: left;
 }
 
@@ -471,8 +478,8 @@
   margin: 0;
   padding: 20px;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
+  border-radius: var(--radius-md);
+  background: var(--surface);
   text-align: left;
 }
 

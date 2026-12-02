@@ -10,6 +10,7 @@ import {
   SUPPORTED_SPECIES_LABELS,
   PRICING_UNIT_LABELS,
 } from '../../config/marketplaceConstants';
+import { SERVICE_CATEGORY_FALLBACK_IMAGES } from '../../config/marketplaceImages';
 
 function friendlyErrorFor(error) {
   if (!error) return null;
@@ -41,6 +42,7 @@ export function ServiceListingDetailsPage() {
   const [listing, setListing] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState(null);
+  const [realPhotoFailed, setRealPhotoFailed] = useState(false);
 
   const [reviewData, setReviewData] = useState(null);
   const [isLoadingReviews, setIsLoadingReviews] = useState(true);
@@ -94,11 +96,27 @@ export function ServiceListingDetailsPage() {
     );
   }
 
+  const hasRealPhotoUrl = Boolean(listing.images?.[0]?.url);
+  const isShowingRealPhoto = hasRealPhotoUrl && !realPhotoFailed;
+  const heroImageUrl = isShowingRealPhoto
+    ? listing.images[0].url
+    : SERVICE_CATEGORY_FALLBACK_IMAGES[listing.category] || SERVICE_CATEGORY_FALLBACK_IMAGES.other;
+
   return (
     <div className="service-details-page">
       <Link to="/owner/marketplace" className="pet-form__back-link">
         Back to Marketplace
       </Link>
+
+      <div className="listing-details-hero">
+        <img
+          src={heroImageUrl}
+          alt=""
+          className="listing-details-hero__image"
+          onError={() => setRealPhotoFailed(true)}
+        />
+        {!isShowingRealPhoto && <span className="listing-details-hero__tag">Sample photo</span>}
+      </div>
 
       <header className="provider-listing-details-page__header">
         <div>

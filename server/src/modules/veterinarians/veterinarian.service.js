@@ -1,5 +1,9 @@
 import { Veterinarian } from './veterinarian.model.js';
+import { User } from '../users/user.model.js';
 import { ApiError } from '../../core/ApiError.js';
+import { sendTransactionalEmailSafely } from '../email/sendTransactionalEmailSafely.js';
+import { EMAIL_TEMPLATE_NAMES } from '../email/email.constants.js';
+import { buildVerificationSubmittedEmail } from '../email/templates/verificationSubmittedEmailTemplate.js';
 
 export const getOrCreateVeterinarianProfile = async (userId) => {
   let veterinarian = await Veterinarian.findOne({ user: userId });
@@ -59,6 +63,23 @@ export const submitVeterinarianProfile = async (userId) => {
 
   veterinarian.submittedAt = new Date();
   await veterinarian.save();
+
+  const recipientUser = await User.findById(userId);
+  if (recipientUser?.email) {
+    const { subject, html, text } = buildVerificationSubmittedEmail({
+      profileType: 'veterinarian',
+      businessId: veterinarian.veterinarianId,
+    });
+
+    await sendTransactionalEmailSafely({
+      to: recipientUser.email,
+      subject,
+      html,
+      text,
+      templateName: EMAIL_TEMPLATE_NAMES.VERIFICATION_SUBMITTED,
+      metadata: { entityType: 'veterinarian', businessId: veterinarian.veterinarianId },
+    });
+  }
 
   return veterinarian;
 };

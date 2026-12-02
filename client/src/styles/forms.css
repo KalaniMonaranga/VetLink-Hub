@@ -3,14 +3,20 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 18px;
-  border-radius: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-family: var(--heading);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   min-height: 44px;
   border: 1px solid transparent;
   white-space: nowrap;
+  transition: filter 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 .btn:focus-visible {
@@ -19,37 +25,48 @@
 }
 
 .btn:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
 .btn--primary {
-  background: var(--accent);
+  background: var(--accent-gradient);
   color: #fff;
+  box-shadow: var(--shadow-accent);
 }
 
 .btn--primary:hover:not(:disabled) {
-  filter: brightness(1.05);
+  filter: brightness(1.06);
 }
 
-.btn--secondary {
+.btn--secondary,
+.btn--tertiary {
   background: transparent;
   color: var(--text-h);
   border-color: var(--border);
 }
 
-.btn--secondary:hover:not(:disabled) {
+.btn--secondary:hover:not(:disabled),
+.btn--tertiary:hover:not(:disabled) {
   background: var(--accent-bg);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.btn--small {
+  padding: 6px 14px;
+  min-height: 32px;
+  font-size: 13px;
 }
 
 .btn--danger {
-  background: #cf222e;
+  background: var(--danger);
   color: #fff;
-  border-color: #cf222e;
+  border-color: var(--danger);
 }
 
 .btn--danger:hover:not(:disabled) {
-  background: #a91f29;
+  filter: brightness(1.08);
 }
 
 .app-loader {
@@ -76,11 +93,11 @@
 }
 
 .form-error {
-  border: 1px solid rgba(207, 34, 46, 0.35);
-  background: rgba(207, 34, 46, 0.08);
-  border-radius: 10px;
+  border: 1px solid var(--danger-border);
+  background: var(--danger-bg);
+  border-radius: var(--radius-md);
   padding: 12px 16px;
-  color: #cf222e;
+  color: var(--danger);
 }
 
 .form-error__message {
@@ -101,21 +118,21 @@
 
 .form-error__retry {
   margin-top: 10px;
-  border: 1px solid rgba(207, 34, 46, 0.4);
+  border: 1px solid var(--danger-border);
   background: transparent;
-  color: #cf222e;
-  border-radius: 8px;
+  color: var(--danger);
+  border-radius: var(--radius-sm);
   padding: 6px 14px;
   cursor: pointer;
   min-height: 36px;
 }
 
 .form-success {
-  border: 1px solid rgba(26, 127, 55, 0.35);
-  background: rgba(26, 127, 55, 0.08);
-  border-radius: 10px;
+  border: 1px solid var(--success-border);
+  background: var(--success-bg);
+  border-radius: var(--radius-md);
   padding: 10px 16px;
-  color: #1a7f37;
+  color: var(--success);
   font-weight: 600;
   margin: 0;
 }
@@ -123,7 +140,7 @@
 .form-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   min-width: 0;
 }
 
@@ -133,56 +150,32 @@
   color: var(--text-h);
 }
 
-.form-field input {
+.form-field input,
+.form-field textarea,
+.form-field select {
   width: 100%;
   box-sizing: border-box;
-  padding: 9px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--bg);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
   color: var(--text-h);
   font: inherit;
   min-height: 44px;
-}
-
-.form-field input:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .form-field textarea {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 9px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text-h);
-  font: inherit;
   resize: vertical;
   min-height: 80px;
 }
 
-.form-field textarea:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-}
-
-.form-field select {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 9px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text-h);
-  font: inherit;
-  min-height: 44px;
-}
-
+.form-field input:focus-visible,
+.form-field textarea:focus-visible,
 .form-field select:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-bg);
 }
 
 fieldset:disabled .form-field input {
@@ -193,12 +186,12 @@ fieldset:disabled .form-field input {
 
 .form-field__error {
   font-size: 12px;
-  color: #cf222e;
+  color: var(--danger);
 }
 
 fieldset {
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   padding: 16px;
   margin: 0;
   min-width: 0;
@@ -216,8 +209,8 @@ legend {
   gap: 16px;
   padding: 20px;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
+  border-radius: var(--radius-md);
+  background: var(--surface);
   text-align: left;
 }
 

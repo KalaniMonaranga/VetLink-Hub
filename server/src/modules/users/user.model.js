@@ -56,6 +56,17 @@ const userSchema = new mongoose.Schema(
       type: String,
       select: false,
     },
+    passwordResetTokenHash: {
+      type: String,
+      select: false,
+    },
+    passwordResetExpiresAt: {
+      type: Date,
+      select: false,
+    },
+    passwordChangedAt: {
+      type: Date,
+    },
     lastLoginAt: {
       type: Date,
     },

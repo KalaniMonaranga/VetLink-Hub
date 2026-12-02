@@ -1,15 +1,25 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { ErrorMessage } from '../common/ErrorMessage';
 
 export function ClinicSelector({ clinic, isLoading, error, onLookup }) {
   const formId = useId();
   const [clinicIdInput, setClinicIdInput] = useState(clinic?.clinicId || '');
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
+  useEffect(() => {
+    setClinicIdInput(clinic?.clinicId || '');
+  }, [clinic?.clinicId]);
+
+  const handleLookupClick = () => {
     const trimmed = clinicIdInput.trim();
     if (!trimmed) return;
     onLookup(trimmed);
+  };
+
+  const handleKeyDown = (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      handleLookupClick();
+    }
   };
 
   return (
@@ -21,7 +31,7 @@ export function ClinicSelector({ clinic, isLoading, error, onLookup }) {
         appointment times.
       </p>
 
-      <form className="clinic-selector" onSubmit={handleSubmit}>
+      <div className="clinic-selector">
         <div className="form-field">
           <label htmlFor={`${formId}-clinic-id`}>Clinic ID</label>
           <input
@@ -30,12 +40,13 @@ export function ClinicSelector({ clinic, isLoading, error, onLookup }) {
             value={clinicIdInput}
             placeholder="e.g. CLI-000123"
             onChange={(e) => setClinicIdInput(e.target.value)}
+            onKeyDown={handleKeyDown}
           />
         </div>
-        <button type="submit" className="btn btn--secondary" disabled={isLoading}>
+        <button type="button" className="btn btn--secondary" onClick={handleLookupClick} disabled={isLoading}>
           {isLoading ? 'Looking up...' : 'Find Clinic'}
         </button>
-      </form>
+      </div>
 
       {error && (
         <ErrorMessage message={error.message} details={error.details} requestId={error.requestId} />

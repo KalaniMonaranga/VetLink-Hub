@@ -15,7 +15,7 @@
 .triage-disclaimer {
   padding: 12px 16px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: var(--code-bg);
   color: var(--text);
   font-size: 13px;
@@ -53,7 +53,7 @@
   align-items: center;
   gap: 10px;
   padding: 10px 16px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   font-weight: 600;
   width: fit-content;
@@ -68,27 +68,27 @@
 }
 
 .triage-risk-banner--low {
-  color: #1a7f37;
-  background: rgba(26, 127, 55, 0.1);
-  border-color: rgba(26, 127, 55, 0.35);
+  color: var(--success);
+  background: var(--success-bg);
+  border-color: var(--success-border);
 }
 
 .triage-risk-banner--moderate {
-  color: #9a6700;
-  background: rgba(154, 103, 0, 0.1);
-  border-color: rgba(154, 103, 0, 0.35);
+  color: var(--warning);
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
 }
 
 .triage-risk-banner--high {
-  color: #bc4c00;
-  background: rgba(188, 76, 0, 0.12);
-  border-color: rgba(188, 76, 0, 0.35);
+  color: var(--danger);
+  background: var(--warning-bg);
+  border-color: var(--danger-border);
 }
 
 .triage-risk-banner--critical {
-  color: #cf222e;
-  background: rgba(207, 34, 46, 0.12);
-  border-color: rgba(207, 34, 46, 0.35);
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
 }
 
 .triage-reasons,
@@ -98,8 +98,8 @@
   gap: 8px;
   padding: 16px;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
+  border-radius: var(--radius-md);
+  background: var(--surface);
 }
 
 .triage-reasons h3,
@@ -127,7 +127,7 @@
 
 .triage-questionnaire__fieldset {
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -167,8 +167,8 @@
   gap: 4px;
   padding: 14px 16px;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
+  border-radius: var(--radius-md);
+  background: var(--surface);
   text-decoration: none;
   color: inherit;
 }
@@ -222,10 +222,10 @@
 
 .triage-admin-warning {
   padding: 12px 16px;
-  border-radius: 10px;
-  border: 1px solid rgba(154, 103, 0, 0.35);
-  background: rgba(154, 103, 0, 0.1);
-  color: #9a6700;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--warning-border);
+  background: var(--warning-bg);
+  color: var(--warning);
   font-size: 13px;
   font-weight: 600;
 }

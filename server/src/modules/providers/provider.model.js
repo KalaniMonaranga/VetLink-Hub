@@ -5,6 +5,14 @@ import {
   VERIFICATION_STATUS_VALUES,
 } from '../../shared/constants/verificationStatuses.js';
 
+export const LOCATION_VISIBILITY = {
+  EXACT: 'exact',
+  APPROXIMATE: 'approximate',
+  HIDDEN: 'hidden',
+};
+
+export const LOCATION_VISIBILITY_VALUES = Object.values(LOCATION_VISIBILITY);
+
 const PROVIDER_TYPE_VALUES = [
   'adoption_center',
   'caretaker',
@@ -60,6 +68,31 @@ const providerSchema = new mongoose.Schema(
       postalCode: { type: String, trim: true },
       country: { type: String, trim: true, default: 'Sri Lanka' },
     },
+    location: {
+      type: {
+        type: String,
+        enum: ['Point'],
+      },
+      coordinates: {
+        type: [Number],
+        validate: {
+          validator: (coords) =>
+            !coords ||
+            coords.length === 0 ||
+            (coords.length === 2 &&
+              coords[0] >= -180 &&
+              coords[0] <= 180 &&
+              coords[1] >= -90 &&
+              coords[1] <= 90),
+          message: 'location.coordinates must be [longitude, latitude] within valid ranges',
+        },
+      },
+    },
+    locationVisibility: {
+      type: String,
+      enum: LOCATION_VISIBILITY_VALUES,
+      default: LOCATION_VISIBILITY.EXACT,
+    },
     verificationStatus: {
       type: String,
       enum: VERIFICATION_STATUS_VALUES,
@@ -101,5 +134,7 @@ providerSchema.pre('save', async function assignProviderId() {
 
   this.providerId = await generateBusinessId('providerId', 'PRO');
 });
+
+providerSchema.index({ location: '2dsphere' });
 
 export const Provider = mongoose.model('Provider', providerSchema);

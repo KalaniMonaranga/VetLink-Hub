@@ -4,7 +4,8 @@ import { useAuth } from '../context/AuthContext';
 import { ROLE_HOME_PATH } from '../config/roles';
 import { LoginPage } from '../pages/auth/LoginPage';
 import { RegisterPage } from '../pages/auth/RegisterPage';
-import { ForgotPasswordPlaceholder } from '../pages/auth/ForgotPasswordPlaceholder';
+import { ForgotPasswordPage } from '../pages/auth/ForgotPasswordPage';
+import { ResetPasswordPage } from '../pages/auth/ResetPasswordPage';
 import { OwnerDashboard } from '../pages/owner/OwnerDashboard';
 import { OwnerProfilePage } from '../pages/owner/OwnerProfilePage';
 import { PetListPage } from '../pages/owner/PetListPage';
@@ -23,14 +24,21 @@ import { EmergencyTriagePage } from '../pages/owner/EmergencyTriagePage';
 import { EmergencyClinicMatchesPage } from '../pages/owner/EmergencyClinicMatchesPage';
 import { OwnerEmergencyRequestsPage } from '../pages/owner/OwnerEmergencyRequestsPage';
 import { EmergencyRequestDetailsPage } from '../pages/owner/EmergencyRequestDetailsPage';
+import { EmergencyRoutePage } from '../pages/owner/EmergencyRoutePage';
+import { NearbyClinicsPage } from '../pages/owner/NearbyClinicsPage';
+import { ClinicProfilePage } from '../pages/owner/ClinicProfilePage';
+import { NearbyProvidersPage } from '../pages/owner/NearbyProvidersPage';
 import { PublicTriagePage } from '../pages/emergency/PublicTriagePage';
 import { OwnerTriagePage } from '../pages/owner/OwnerTriagePage';
 import { TriageHistoryPage } from '../pages/owner/TriageHistoryPage';
 import { TriageResultPage } from '../pages/owner/TriageResultPage';
 import { VeterinarianDashboardPage } from '../pages/veterinarian/VeterinarianDashboardPage';
 import { VeterinarianProfilePage } from '../pages/veterinarian/VeterinarianProfilePage';
+import { ClinicRegistrationPage } from '../pages/veterinarian/ClinicRegistrationPage';
+import { ClinicEditPage } from '../pages/veterinarian/ClinicEditPage';
 import { VeterinarianPatientsPage } from '../pages/veterinarian/VeterinarianPatientsPage';
 import { PatientMedicalLedgerPage } from '../pages/veterinarian/PatientMedicalLedgerPage';
+import { PatientAppointmentsPage } from '../pages/veterinarian/PatientAppointmentsPage';
 import { CreateMedicalRecordPage } from '../pages/veterinarian/CreateMedicalRecordPage';
 import { MedicalRecordDetailsPage } from '../pages/veterinarian/MedicalRecordDetailsPage';
 import { EditMedicalRecordPage } from '../pages/veterinarian/EditMedicalRecordPage';
@@ -112,9 +120,15 @@ const ProviderReviewsPage = lazy(() =>
 const ProviderProfilePage = lazy(() =>
   import('../pages/provider/ProviderProfilePage').then((m) => ({ default: m.ProviderProfilePage }))
 );
+const ProviderLocationPage = lazy(() =>
+  import('../pages/provider/ProviderLocationPage').then((m) => ({ default: m.ProviderLocationPage }))
+);
 
 const MarketplacePage = lazy(() =>
   import('../pages/owner/MarketplacePage').then((m) => ({ default: m.MarketplacePage }))
+);
+const PublicProviderProfilePage = lazy(() =>
+  import('../pages/owner/PublicProviderProfilePage').then((m) => ({ default: m.PublicProviderProfilePage }))
 );
 const ServiceListingDetailsPage = lazy(() =>
   import('../pages/owner/ServiceListingDetailsPage').then((m) => ({ default: m.ServiceListingDetailsPage }))
@@ -273,7 +287,8 @@ export function AppRoutes() {
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
-          <Route path="/forgot-password" element={<ForgotPasswordPlaceholder />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
         </Route>
       </Route>
 
@@ -307,6 +322,18 @@ export function AppRoutes() {
             />
             <Route path="emergencies" element={<OwnerEmergencyRequestsPage />} />
             <Route path="emergencies/:emergencyRequestId" element={<EmergencyRequestDetailsPage />} />
+            <Route path="emergencies/:emergencyRequestId/route" element={<EmergencyRoutePage />} />
+            <Route path="clinics/nearby" element={<NearbyClinicsPage />} />
+            <Route path="clinics/:clinicId" element={<ClinicProfilePage />} />
+            <Route path="providers/nearby" element={<NearbyProvidersPage />} />
+            <Route
+              path="providers/:providerId"
+              element={
+                <Suspense fallback={<AppLoader label="Loading provider..." />}>
+                  <PublicProviderProfilePage />
+                </Suspense>
+              }
+            />
             <Route path="pets/:petId/emergency-triage" element={<OwnerTriagePage />} />
             <Route path="triage-history" element={<TriageHistoryPage />} />
             <Route path="triage/:triageAssessmentId" element={<TriageResultPage />} />
@@ -405,8 +432,11 @@ export function AppRoutes() {
           <Route path="/veterinarian" element={<VeterinarianLayout />}>
             <Route index element={<VeterinarianDashboardPage />} />
             <Route path="profile" element={<VeterinarianProfilePage />} />
+            <Route path="clinics/new" element={<ClinicRegistrationPage />} />
+            <Route path="clinics/:clinicId/edit" element={<ClinicEditPage />} />
             <Route path="patients" element={<VeterinarianPatientsPage />} />
             <Route path="patients/:petId" element={<PatientMedicalLedgerPage />} />
+            <Route path="patients/:petId/appointments" element={<PatientAppointmentsPage />} />
             <Route
               path="patients/:petId/medical-records/new"
               element={<CreateMedicalRecordPage />}
@@ -457,6 +487,14 @@ export function AppRoutes() {
               element={
                 <Suspense fallback={<AppLoader label="Loading profile..." />}>
                   <ProviderProfilePage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="location"
+              element={
+                <Suspense fallback={<AppLoader label="Loading location..." />}>
+                  <ProviderLocationPage />
                 </Suspense>
               }
             />

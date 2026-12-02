@@ -50,3 +50,51 @@ export const validateLoginInput = (req, res, next) => {
 
   next();
 };
+
+const RESET_TOKEN_REGEX = /^[a-f0-9]{64}$/;
+
+export const validateForgotPasswordInput = (req, res, next) => {
+  const { email } = req.body;
+  const errors = [];
+
+  if (!email || !email.trim()) {
+    errors.push('Email is required');
+  } else if (!EMAIL_REGEX.test(email.trim())) {
+    errors.push('A valid email is required');
+  }
+
+  if (errors.length > 0) {
+    return next(ApiError.badRequest('Forgot password validation failed', errors));
+  }
+
+  next();
+};
+
+export const validateResetPasswordInput = (req, res, next) => {
+  const { token, newPassword, confirmPassword } = req.body;
+  const errors = [];
+
+  if (!token || typeof token !== 'string' || !token.trim()) {
+    errors.push('Reset token is required');
+  } else if (!RESET_TOKEN_REGEX.test(token.trim())) {
+    errors.push('Reset token is invalid');
+  }
+
+  if (!newPassword) {
+    errors.push('New password is required');
+  } else if (newPassword.length < 8) {
+    errors.push('Password must be at least 8 characters');
+  }
+
+  if (!confirmPassword) {
+    errors.push('Password confirmation is required');
+  } else if (newPassword && newPassword !== confirmPassword) {
+    errors.push('Passwords do not match');
+  }
+
+  if (errors.length > 0) {
+    return next(ApiError.badRequest('Reset password validation failed', errors));
+  }
+
+  next();
+};

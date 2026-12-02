@@ -6,6 +6,7 @@ import { ToastProvider } from './context/ToastContext';
 import { NotificationProvider } from './context/NotificationContext';
 import { ToastContainer } from './components/common/ToastContainer';
 import { ConnectionStatusBanner } from './components/common/ConnectionStatusBanner';
+import { ChatbotWidget } from './components/chatbot/ChatbotWidget';
 import { AppRoutes } from './routes/AppRoutes';
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
                 <AppRoutes />
                 <ToastContainer />
                 <ConnectionStatusBanner />
+                <ChatbotWidget />
               </NotificationProvider>
             </ToastProvider>
           </RealtimeProvider>

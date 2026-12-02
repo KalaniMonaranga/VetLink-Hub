@@ -9,6 +9,16 @@ import { disconnectUserSockets } from '../../realtime/socketServer.js';
 import { SOCKET_EVENTS } from '../../realtime/eventNames.js';
 import { VERIFICATION_STATUS } from '../../shared/constants/verificationStatuses.js';
 import { ACCOUNT_STATUS } from '../../shared/constants/statuses.js';
+import { sendTransactionalEmailSafely } from '../email/sendTransactionalEmailSafely.js';
+import { EMAIL_TEMPLATE_NAMES } from '../email/email.constants.js';
+import { buildVerificationDecisionEmail } from '../email/templates/verificationDecisionEmailTemplate.js';
+import { env } from '../../config/environment.js';
+
+const DECISION_BY_VERIFICATION_STATUS = {
+  [VERIFICATION_STATUS.APPROVED]: 'approved',
+  [VERIFICATION_STATUS.REJECTED]: 'rejected',
+  [VERIFICATION_STATUS.SUSPENDED]: 'suspended',
+};
 
 const PROFILE_MODELS = {
   veterinarian: Veterinarian,
@@ -99,6 +109,26 @@ const applyDecision = async ({
       relatedEntityId: businessId,
       scheduledFor: new Date(),
     });
+
+    const recipientUser = await User.findById(result.user);
+    if (recipientUser?.email) {
+      const { subject, html, text } = buildVerificationDecisionEmail({
+        profileType: type,
+        businessId,
+        decision: DECISION_BY_VERIFICATION_STATUS[result.verificationStatus],
+        rejectionReason: result.rejectionReason,
+        actionUrl: `${env.clientUrl}/${type === 'veterinarian' ? 'veterinarian' : 'provider'}/profile`,
+      });
+
+      await sendTransactionalEmailSafely({
+        to: recipientUser.email,
+        subject,
+        html,
+        text,
+        templateName: EMAIL_TEMPLATE_NAMES.VERIFICATION_DECISION,
+        metadata: { entityType: type, businessId },
+      });
+    }
 
     publishToAdmin(SOCKET_EVENTS.VERIFICATION_UPDATED, {
       entityType: type,

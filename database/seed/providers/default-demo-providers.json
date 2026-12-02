@@ -1,0 +1,156 @@
+[
+  {
+    "email": "colombo-grooming-demo@example.com",
+    "businessName": "Demo Colombo Pet Grooming",
+    "providerType": "grooming",
+    "phone": "0110000011",
+    "description": "Fictional demonstration grooming salon in Colombo used for prototype testing only.",
+    "address": {
+      "addressLine1": "18 Marine Drive",
+      "city": "Colombo",
+      "district": "Colombo",
+      "country": "Sri Lanka"
+    },
+    "location": { "type": "Point", "coordinates": [79.8500, 6.9200] },
+    "listing": {
+      "title": "Full Grooming Package",
+      "category": "grooming",
+      "description": "Bath, haircut, nail trim, and ear cleaning for dogs and cats.",
+      "supportedSpecies": ["dog", "cat"],
+      "price": { "amount": 3500, "currency": "LKR", "pricingUnit": "fixed" },
+      "serviceLocation": { "atProviderLocation": true, "homeVisitAvailable": false, "onlineAvailable": false }
+    }
+  },
+  {
+    "email": "gampaha-boarding-demo@example.com",
+    "businessName": "Demo Gampaha Pet Boarding",
+    "providerType": "boarding",
+    "phone": "0330000012",
+    "description": "Fictional demonstration boarding facility in Gampaha used for prototype testing only.",
+    "address": {
+      "addressLine1": "31 Ja-Ela Road",
+      "city": "Gampaha",
+      "district": "Gampaha",
+      "country": "Sri Lanka"
+    },
+    "location": { "type": "Point", "coordinates": [80.0150, 7.1000] },
+    "listing": {
+      "title": "Overnight Boarding (per night)",
+      "category": "boarding",
+      "description": "Safe overnight boarding with daily walks and feeding included.",
+      "supportedSpecies": ["dog", "cat"],
+      "price": { "amount": 2000, "currency": "LKR", "pricingUnit": "daily" },
+      "serviceLocation": { "atProviderLocation": true, "homeVisitAvailable": false, "onlineAvailable": false }
+    }
+  },
+  {
+    "email": "kandy-daycare-demo@example.com",
+    "businessName": "Demo Kandy Pet Daycare",
+    "providerType": "daycare",
+    "phone": "0810000013",
+    "description": "Fictional demonstration daycare center in Kandy used for prototype testing only.",
+    "address": {
+      "addressLine1": "14 Katugastota Road",
+      "city": "Kandy",
+      "district": "Kandy",
+      "country": "Sri Lanka"
+    },
+    "location": { "type": "Point", "coordinates": [80.6400, 7.2950] },
+    "listing": {
+      "title": "Full-Day Pet Daycare",
+      "category": "daycare",
+      "description": "Supervised daytime play and care while you're away.",
+      "supportedSpecies": ["dog"],
+      "price": { "amount": 1500, "currency": "LKR", "pricingUnit": "daily" },
+      "serviceLocation": { "atProviderLocation": true, "homeVisitAvailable": false, "onlineAvailable": false }
+    }
+  },
+  {
+    "email": "negombo-training-demo@example.com",
+    "businessName": "Demo Negombo Dog Training",
+    "providerType": "trainer",
+    "phone": "0310000014",
+    "description": "Fictional demonstration dog trainer in Negombo used for prototype testing only.",
+    "address": {
+      "addressLine1": "9 Lewis Place",
+      "city": "Negombo",
+      "district": "Gampaha",
+      "country": "Sri Lanka"
+    },
+    "location": { "type": "Point", "coordinates": [79.8400, 7.2100] },
+    "listing": {
+      "title": "Basic Obedience Training (per session)",
+      "category": "training",
+      "description": "One-on-one obedience training sessions for puppies and adult dogs.",
+      "supportedSpecies": ["dog"],
+      "price": { "amount": 2500, "currency": "LKR", "pricingUnit": "session" },
+      "serviceLocation": { "atProviderLocation": false, "homeVisitAvailable": true, "onlineAvailable": false }
+    }
+  },
+  {
+    "email": "kurunegala-transport-demo@example.com",
+    "businessName": "Demo Kurunegala Pet Transport",
+    "providerType": "transport",
+    "phone": "0370000015",
+    "description": "Fictional demonstration pet transport service in Kurunegala used for prototype testing only.",
+    "address": {
+      "addressLine1": "3 Kandy Road",
+      "city": "Kurunegala",
+      "district": "Kurunegala",
+      "country": "Sri Lanka"
+    },
+    "location": { "type": "Point", "coordinates": [80.3700, 7.4900] },
+    "listing": {
+      "title": "Pet Transport (per trip)",
+      "category": "pet_transport",
+      "description": "Safe, comfortable pet transport to clinics, groomers, or airports.",
+      "supportedSpecies": ["dog", "cat", "rabbit", "other"],
+      "price": { "amount": 1800, "currency": "LKR", "pricingUnit": "fixed" },
+      "serviceLocation": { "atProviderLocation": false, "homeVisitAvailable": true, "onlineAvailable": false }
+    }
+  },
+  {
+    "email": "colombo-petstore-demo@example.com",
+    "businessName": "Demo Colombo Pet Supplies",
+    "providerType": "pet_store",
+    "phone": "0110000016",
+    "description": "Fictional demonstration pet store in Colombo used for prototype testing only.",
+    "address": {
+      "addressLine1": "27 Duplication Road",
+      "city": "Colombo",
+      "district": "Colombo",
+      "country": "Sri Lanka"
+    },
+    "location": { "type": "Point", "coordinates": [79.8650, 6.9100] },
+    "listing": {
+      "title": "Pet Food & Supplies",
+      "category": "pet_store",
+      "description": "Food, toys, and accessories for dogs, cats, and small pets.",
+      "supportedSpecies": ["dog", "cat", "bird", "rabbit", "other"],
+      "price": { "amount": 500, "currency": "LKR", "pricingUnit": "starting_from" },
+      "serviceLocation": { "atProviderLocation": true, "homeVisitAvailable": false, "onlineAvailable": true }
+    }
+  },
+  {
+    "email": "kandy-adoption-demo@example.com",
+    "businessName": "Demo Kandy Adoption Center",
+    "providerType": "adoption_center",
+    "phone": "0810000017",
+    "description": "Fictional demonstration adoption center in Kandy used for prototype testing only.",
+    "address": {
+      "addressLine1": "60 Peradeniya Road",
+      "city": "Kandy",
+      "district": "Kandy",
+      "country": "Sri Lanka"
+    },
+    "location": { "type": "Point", "coordinates": [80.6280, 7.2850] },
+    "listing": {
+      "title": "Adoption Support & Rehoming",
+      "category": "adoption_support",
+      "description": "Rehoming assistance and adoption counselling for rescued animals.",
+      "supportedSpecies": ["dog", "cat"],
+      "price": { "amount": 0, "currency": "LKR", "pricingUnit": "fixed" },
+      "serviceLocation": { "atProviderLocation": true, "homeVisitAvailable": false, "onlineAvailable": false }
+    }
+  }
+]

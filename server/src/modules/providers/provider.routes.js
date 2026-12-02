@@ -6,15 +6,21 @@ import {
   getMyProviderProfile,
   updateMyProviderProfile,
   submitMyProviderProfile,
+  nearby,
+  getPublicById,
 } from './provider.controller.js';
-import { validateProviderUpdateInput } from './provider.validator.js';
+import { validateProviderUpdateInput, validateNearbyProviderQuery } from './provider.validator.js';
 
 const router = Router();
 
-router.use(authMiddleware, authorizeRoles(ROLES.SERVICE_PROVIDER));
+router.get('/nearby', validateNearbyProviderQuery, nearby);
 
-router.get('/me', getMyProviderProfile);
-router.patch('/me', validateProviderUpdateInput, updateMyProviderProfile);
-router.post('/me/submit', submitMyProviderProfile);
+const providerSelfAccess = [authMiddleware, authorizeRoles(ROLES.SERVICE_PROVIDER)];
+
+router.get('/me', ...providerSelfAccess, getMyProviderProfile);
+router.patch('/me', ...providerSelfAccess, validateProviderUpdateInput, updateMyProviderProfile);
+router.post('/me/submit', ...providerSelfAccess, submitMyProviderProfile);
+
+router.get('/:providerId', getPublicById);
 
 export default router;

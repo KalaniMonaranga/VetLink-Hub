@@ -1,5 +1,7 @@
 import { useId, useState } from 'react';
 import { ErrorMessage } from '../common/ErrorMessage';
+import { LocationPicker } from '../maps/LocationPicker';
+import { fromGeoJsonPoint } from '../../utils/locationUtils';
 import {
   SERVICE_CATEGORY_OPTIONS,
   SUPPORTED_SPECIES_OPTIONS,
@@ -44,6 +46,7 @@ export function ServiceListingForm({ initialValues, onSubmit, isSubmitting, subm
   const formId = useId();
   const [fields, setFields] = useState(() => buildInitialState(initialValues));
   const [fieldErrors, setFieldErrors] = useState({});
+  const [location, setLocation] = useState(() => fromGeoJsonPoint(initialValues?.location));
 
   const updateField = (field, value) => {
     setFields((prev) => ({ ...prev, [field]: value }));
@@ -145,6 +148,10 @@ export function ServiceListingForm({ initialValues, onSubmit, isSubmitting, subm
       },
       availabilityNotes: fields.availabilityNotes.trim(),
     };
+
+    if (location) {
+      payload.location = { type: 'Point', coordinates: [location.longitude, location.latitude] };
+    }
 
     if (fields.imageUrl.trim()) {
       payload.images = [{ url: fields.imageUrl.trim() }];
@@ -398,6 +405,16 @@ export function ServiceListingForm({ initialValues, onSubmit, isSubmitting, subm
             />
           </div>
         </div>
+
+        <p className="pet-form__notice">
+          Pin the service location on the map (optional but recommended for home-visit and
+          at-provider-location services).
+        </p>
+        <LocationPicker
+          initialLatitude={location?.latitude}
+          initialLongitude={location?.longitude}
+          onLocationConfirmed={({ latitude, longitude }) => setLocation({ latitude, longitude })}
+        />
       </fieldset>
 
       <fieldset className="pet-form__section">

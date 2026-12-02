@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { SERVICE_CATEGORY_FALLBACK_IMAGES } from '../../config/marketplaceImages';
 
 const CATEGORY_LABELS = {
   grooming: 'Grooming',
@@ -26,25 +28,24 @@ function formatPrice(price) {
 }
 
 export function ServiceListingCard({ listing, to }) {
-  const imageUrl = listing.images?.[0]?.url;
+  const [realPhotoFailed, setRealPhotoFailed] = useState(false);
+  const hasRealPhotoUrl = Boolean(listing.images?.[0]?.url);
+  const isShowingRealPhoto = hasRealPhotoUrl && !realPhotoFailed;
+  const imageUrl = isShowingRealPhoto
+    ? listing.images[0].url
+    : SERVICE_CATEGORY_FALLBACK_IMAGES[listing.category] || SERVICE_CATEGORY_FALLBACK_IMAGES.other;
 
   return (
     <article className="marketplace-card">
       <div className="marketplace-card__image-wrapper">
-        {imageUrl ? (
-          <img
-            src={imageUrl}
-            alt=""
-            className="marketplace-card__image"
-            onError={(e) => {
-              e.currentTarget.style.display = 'none';
-            }}
-          />
-        ) : (
-          <div className="marketplace-card__image-placeholder" aria-hidden="true">
-            No Image
-          </div>
-        )}
+        <img
+          src={imageUrl}
+          alt=""
+          className="marketplace-card__image"
+          loading="lazy"
+          onError={() => setRealPhotoFailed(true)}
+        />
+        {!isShowingRealPhoto && <span className="marketplace-card__image-tag">Sample photo</span>}
       </div>
 
       <div className="marketplace-card__body">

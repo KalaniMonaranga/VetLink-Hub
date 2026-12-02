@@ -22,8 +22,8 @@
   gap: 10px;
   padding: 16px;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
+  border-radius: var(--radius-md);
+  background: var(--surface);
   min-width: 0;
   text-align: left;
 }
@@ -100,13 +100,13 @@
 }
 
 .vaccination-source-badge--success {
-  background: rgba(26, 127, 55, 0.12);
-  color: #1a7f37;
+  background: var(--success-bg);
+  color: var(--success);
 }
 
 .vaccination-source-badge--warning {
-  background: rgba(191, 135, 0, 0.12);
-  color: #9a6700;
+  background: var(--warning-bg);
+  color: var(--warning);
 }
 
 .vaccination-source-badge--neutral {
@@ -121,8 +121,8 @@
   gap: 20px;
   padding: 20px;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
+  border-radius: var(--radius-md);
+  background: var(--surface);
 }
 
 .vaccination-form__section {

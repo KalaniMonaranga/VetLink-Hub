@@ -6,6 +6,11 @@ const ensureTestEnvDefaults = () => {
   process.env.JWT_ACCESS_EXPIRES_IN = process.env.JWT_ACCESS_EXPIRES_IN || '15m';
   process.env.JWT_REFRESH_EXPIRES_IN = process.env.JWT_REFRESH_EXPIRES_IN || '7d';
   process.env.CLIENT_URL = process.env.CLIENT_URL || 'http://localhost:5173';
+  // Email sending is exercised end-to-end in tests (e.g. password reset)
+  // against the mocked transport (tests/mocks/emailMock.js), never a real
+  // SMTP server — enabling it here just lets sendEmail() reach that mock
+  // instead of short-circuiting with a skipped/disabled result.
+  process.env.EMAIL_ENABLED = process.env.EMAIL_ENABLED || 'true';
   process.env.ADMIN_FIRST_NAME = process.env.ADMIN_FIRST_NAME || 'Test';
   process.env.ADMIN_LAST_NAME = process.env.ADMIN_LAST_NAME || 'Admin';
   process.env.ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'test-admin@vetlinkhub.test';

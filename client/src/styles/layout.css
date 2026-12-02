@@ -4,6 +4,7 @@
   width: 100%;
   min-height: 100svh;
   text-align: left;
+  background: var(--bg);
 }
 
 .app-shell__body {
@@ -16,40 +17,82 @@
 .app-sidebar {
   display: flex;
   flex-direction: column;
-  width: 240px;
+  width: 256px;
   flex-shrink: 0;
-  padding: 20px 16px;
+  padding: 20px 14px;
   border-right: 1px solid var(--border);
   background: var(--bg);
-  gap: 24px;
+  gap: 22px;
 }
 
 .app-sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--heading);
-  font-weight: 600;
-  font-size: 20px;
+  font-weight: 800;
+  font-size: 19px;
   color: var(--text-h);
+  padding: 0 6px;
+}
+
+.app-sidebar__brand::before {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: var(--accent-gradient);
 }
 
 .app-sidebar__identity {
   display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.app-sidebar__identity::before {
+  content: '';
+  display: block;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+}
+
+.app-sidebar__identity-text {
+  display: flex;
   flex-direction: column;
-  gap: 2px;
+  min-width: 0;
+  flex: 1;
 }
 
 .app-sidebar__name {
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-h);
-  overflow-wrap: anywhere;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .app-sidebar__role {
-  font-size: 14px;
+  font-size: 12.5px;
   color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .app-sidebar__nav {
   flex: 1;
+  overflow-y: auto;
 }
 
 .app-sidebar__list {
@@ -58,23 +101,26 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
 .app-sidebar__link {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   color: var(--text);
   text-decoration: none;
-  font-size: 15px;
+  font-size: 14.5px;
+  font-weight: 600;
   min-height: 44px;
+  border: 1px solid transparent;
 }
 
 .app-sidebar__link:hover {
   background: var(--accent-bg);
+  color: var(--text-h);
 }
 
 .app-sidebar__link:focus-visible {
@@ -85,7 +131,7 @@
 .app-sidebar__link--active {
   background: var(--accent-bg);
   color: var(--accent);
-  font-weight: 600;
+  font-weight: 700;
   border: 1px solid var(--accent-border);
 }
 
@@ -98,17 +144,20 @@
   align-items: center;
   gap: 8px;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text);
   cursor: pointer;
   font-size: 14px;
+  font-weight: 600;
   min-height: 44px;
 }
 
 .app-sidebar__logout:hover {
-  background: var(--accent-bg);
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger);
 }
 
 .app-sidebar__logout:focus-visible {
@@ -121,14 +170,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 14px 24px;
+  padding: 16px 28px;
   border-bottom: 1px solid var(--border);
   background: var(--bg);
 }
 
 .app-topbar__title {
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 800;
   color: var(--text-h);
   margin: 0;
 }
@@ -148,7 +197,7 @@
 }
 
 .app-topbar__user-name {
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-h);
   font-size: 14px;
   overflow-wrap: anywhere;
@@ -164,16 +213,19 @@
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text);
-  border-radius: 8px;
-  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  padding: 8px 16px;
   cursor: pointer;
   font-size: 14px;
+  font-weight: 600;
   min-height: 44px;
   white-space: nowrap;
 }
 
 .app-topbar__logout:hover:not(:disabled) {
-  background: var(--accent-bg);
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger);
 }
 
 .app-topbar__logout:focus-visible {
@@ -188,7 +240,7 @@
 
 .app-shell__main {
   flex: 1;
-  padding: 24px;
+  padding: 28px 32px;
   min-width: 0;
   overflow-x: hidden;
 }
@@ -197,10 +249,18 @@
   display: none;
 }
 
+/* Hidden unconditionally above the mobile breakpoint; responsive.css's
+   (max-width: 900px) query is what actually shows/positions it. Without
+   this base rule the sheet renders as an unstyled static-flow element on
+   desktop instead of staying off-screen. */
+.mobile-more-sheet {
+  display: none;
+}
+
 .owner-placeholder {
   padding: 24px;
   border: 1px dashed var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   color: var(--text);
 }
 
@@ -208,37 +268,37 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
+  padding: 4px 11px;
   border-radius: 999px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   border: 1px solid var(--border);
   white-space: nowrap;
 }
 
 .status-badge__dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: currentColor;
 }
 
 .status-badge--success {
-  color: #1a7f37;
-  background: rgba(26, 127, 55, 0.12);
-  border-color: rgba(26, 127, 55, 0.35);
+  color: var(--success);
+  background: var(--success-bg);
+  border-color: var(--success-border);
 }
 
 .status-badge--warning {
-  color: #9a6700;
-  background: rgba(154, 103, 0, 0.12);
-  border-color: rgba(154, 103, 0, 0.35);
+  color: var(--warning);
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
 }
 
 .status-badge--danger {
-  color: #cf222e;
-  background: rgba(207, 34, 46, 0.12);
-  border-color: rgba(207, 34, 46, 0.35);
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
 }
 
 .status-badge--neutral {
@@ -252,6 +312,7 @@
   justify-content: center;
   min-height: 100svh;
   padding: 24px;
+  background: var(--bg);
 }
 
 .account-status-screen__panel {
@@ -263,8 +324,8 @@
   width: 100%;
   padding: 28px;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
   text-align: left;
 }
 

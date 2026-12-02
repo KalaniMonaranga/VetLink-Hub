@@ -48,10 +48,16 @@ export function LoginPage() {
       navigate(redirectTo, { replace: true });
     } catch (err) {
       const normalized = normalizeApiError(err);
-      setSubmitError({
-        ...normalized,
-        message: friendlyMessageForStatus(normalized.status, 'Invalid email or password.'),
-      });
+      // A 401 here always means the submitted credentials were rejected —
+      // it can never mean a stale session, since no session exists yet at
+      // the login screen. friendlyMessageForStatus's generic 401 copy
+      // ("session expired") is written for already-authenticated requests,
+      // so it must not be used for this specific failure.
+      const message =
+        normalized.status === 401
+          ? 'Invalid email or password.'
+          : friendlyMessageForStatus(normalized.status, 'Invalid email or password.');
+      setSubmitError({ ...normalized, message });
     }
   };
 

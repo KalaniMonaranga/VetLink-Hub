@@ -69,7 +69,7 @@ export const cancelByOwner = asyncHandler(async (req, res) => {
 });
 
 export const listForClinic = asyncHandler(async (req, res) => {
-  const appointments = await listAppointmentsForClinic(req.clinic);
+  const appointments = await listAppointmentsForClinic(req.clinic, { petId: req.query.petId });
   new ApiResponse(200, { appointments }, 'Appointments retrieved').send(res);
 });
 
